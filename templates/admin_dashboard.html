@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="admin_dash_title">Dashboard - AquaVista</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/jpeg">
+</head>
+<body class="admin-body">
+
+<header class="admin-topbar">
+  <div class="container">
+    <div class="brand">
+      <span class="brand-icon">
+        <svg class="brand-drop" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 6c0 0 12 22 12 22h-6.5L20 17.5 14.5 28H8C8 28 20 6 20 6Z" fill="#fff"/>
+          <path d="M11 23c4-3.5 14-3.5 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="brand-name">AquaVista Admin</span>
+    </div>
+    <nav class="admin-page-nav">
+      <a href="{{ url_for('admin_dashboard') }}" class="active" data-i18n="admin_nav_dashboard">لوحة التحكم</a>
+      <a href="{{ url_for('admin_tickets') }}" data-i18n="admin_tickets">إدارة التذاكر</a>
+      <a href="{{ url_for('admin_attractions') }}" data-i18n="admin_attractions">إدارة الألعاب</a>
+      <a href="{{ url_for('admin_events') }}" data-i18n="admin_events">إدارة الفعاليات</a>
+      <a href="{{ url_for('admin_ratings') }}" data-i18n="admin_ratings">إدارة التقييمات</a>
+      <a href="{{ url_for('admin_animals') }}" data-i18n="admin_animals">إدارة الحيوانات</a>
+      <a href="{{ url_for('admin_adoptions') }}" data-i18n="admin_adoptions">طلبات التبني</a>
+      <a href="{{ url_for('admin_reports') }}" data-i18n="admin_reports">التقارير</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="lang-switch" id="langSwitch" type="button">EN / عربي</button>
+      <a href="{{ url_for('admin_logout') }}" class="admin-logout-btn" data-i18n="admin_logout">تسجيل الخروج</a>
+    </div>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div class="container">
+    <h1 style="margin-bottom:30px;" data-i18n="admin_dash_title">لوحة التحكم</h1>
+
+    <div class="admin-stats">
+      <div class="admin-stat-card"><div class="num">{{ stats.total_bookings }}</div><div class="label" data-i18n="admin_total_bookings">إجمالي الحجوزات</div></div>
+      <div class="admin-stat-card"><div class="num">{{ stats.total_visitors }}</div><div class="label" data-i18n="admin_total_visitors">إجمالي الزوار</div></div>
+      <div class="admin-stat-card"><div class="num">{{ stats.today_bookings }}</div><div class="label" data-i18n="admin_today_bookings">حجوزات اليوم</div></div>
+      <div class="admin-stat-card admin-stat-card--revenue"><div class="num">{{ stats.total_revenue }}</div><div class="label" data-i18n="admin_revenue">إجمالي الإيرادات</div></div>
+      <div class="admin-stat-card"><div class="num">{{ stats.month_bookings }}</div><div class="label" data-i18n="admin_month_bookings">حجوزات هذا الشهر</div></div>
+      <div class="admin-stat-card"><div class="num">{{ stats.pending_adoptions }}</div><div class="label" data-i18n="admin_pending_adoptions">طلبات تبني معلقة</div></div>
+      <div class="admin-stat-card"><div class="num">{{ stats.pending_ratings }}</div><div class="label" data-i18n="admin_pending_ratings">تقييمات معلقة</div></div>
+      <div class="admin-stat-card"><div class="num">{{ stats.upcoming_events }}</div><div class="label" data-i18n="admin_upcoming_events">فعاليات قادمة</div></div>
+      <div class="admin-stat-card">
+        <div class="num" style="font-size:1.1rem;">{{ stats.latest_booking.booking_code if stats.latest_booking else "—" }}</div>
+        <div class="label" data-i18n="admin_latest_booking">آخر حجز</div>
+      </div>
+    </div>
+
+    <div class="admin-charts-grid">
+      <div class="admin-chart-card"><canvas id="chartBookingsByDay"></canvas></div>
+      <div class="admin-chart-card"><canvas id="chartRevenue"></canvas></div>
+      <div class="admin-chart-card"><canvas id="chartBookingsByTicket"></canvas></div>
+      <div class="admin-chart-card"><canvas id="chartVisitorsByTicket"></canvas></div>
+      <div class="admin-chart-card"><canvas id="chartAdoptions"></canvas></div>
+      <div class="admin-chart-card"><canvas id="chartRatings"></canvas></div>
+    </div>
+
+    {% if bookings %}
+    <div class="admin-toolbar">
+      <div class="admin-search-wrap">
+        <input type="text" id="adminSearch" data-i18n-placeholder="admin_search_placeholder" placeholder="ابحث برقم الحجز، الاسم، البريد، أو نوع التذكرة...">
+      </div>
+      <div class="admin-filters">
+        <button class="admin-filter-btn active" data-ticket-filter="all" data-i18n="admin_filter_all">الكل</button>
+        <button class="admin-filter-btn" data-ticket-filter="Standard">Standard — قياسية</button>
+        <button class="admin-filter-btn" data-ticket-filter="Family">Family — عائلية</button>
+        <button class="admin-filter-btn" data-ticket-filter="Premium">Premium — بريميوم</button>
+        <button class="admin-filter-btn" data-ticket-filter="Educational">Educational — تعليمية</button>
+      </div>
+      <a href="{{ url_for('admin_export') }}" class="btn btn-primary admin-export-btn" data-i18n="admin_export">تصدير CSV</a>
+    </div>
+    {% endif %}
+
+    <div class="admin-table-wrap">
+      {% if bookings %}
+      <table class="admin-table" data-sortable-table>
+        <thead>
+          <tr>
+            <th data-i18n="admin_table_id" data-sort-key="booking_code">رقم الحجز</th>
+            <th data-i18n="admin_table_name" data-sort-key="full_name">الاسم</th>
+            <th data-i18n="admin_table_phone">الهاتف</th>
+            <th data-i18n="admin_table_email">البريد</th>
+            <th data-i18n="admin_table_date" data-sort-key="visit_date">التاريخ</th>
+            <th data-i18n="admin_table_ticket">التذكرة</th>
+            <th data-i18n="admin_table_qty">العدد</th>
+            <th data-i18n="admin_table_total" data-sort-key="total_price">الإجمالي</th>
+            <th data-i18n="admin_ticket_col_status" data-sort-key="status">الحالة</th>
+            <th data-i18n="admin_table_created" data-sort-key="created_at">تاريخ الإنشاء</th>
+            <th data-i18n="admin_ticket_col_actions">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+          <tr data-admin-row data-ticket="{{ b.ticket_name_en }}"
+              data-search="{{ b.booking_code }} {{ b.full_name }} {{ b.email }} {{ b.ticket_label }}">
+            <td data-label="ID">{{ b.booking_code }}</td>
+            <td data-label="Name">{{ b.full_name }}</td>
+            <td data-label="Phone">{{ b.phone }}</td>
+            <td data-label="Email">{{ b.email }}</td>
+            <td data-label="Date">{{ b.visit_date }}</td>
+            <td data-label="Ticket">{{ b.ticket_label }}</td>
+            <td data-label="Qty">{{ b.quantity }}</td>
+            <td data-label="Total">{{ b.total_price }}</td>
+            <td data-label="Status">
+              {% if b.status == 'confirmed' %}<span class="admin-badge admin-badge--active" data-i18n="booking_status_confirmed">مؤكد</span>
+              {% elif b.status == 'cancelled' %}<span class="admin-badge admin-badge--inactive" data-i18n="booking_status_cancelled">ملغى</span>
+              {% elif b.status == 'completed' %}<span class="admin-badge admin-badge--active" data-i18n="booking_status_completed">مكتمل</span>
+              {% else %}<span class="admin-badge" data-i18n="booking_status_pending">قيد الانتظار</span>{% endif %}
+            </td>
+            <td data-label="Created">{{ b.created_at }}</td>
+            <td data-label="Actions">
+              <div class="admin-row-actions">
+                <a href="{{ url_for('admin_booking_detail', booking_id=b.id) }}" class="btn btn-outline-dark btn-sm" data-i18n="admin_view_details">التفاصيل</a>
+                <form method="POST" action="{{ url_for('admin_booking_status', booking_id=b.id) }}" class="admin-inline-status-form">
+                  <input type="hidden" name="next" value="{{ url_for('admin_dashboard') }}">
+                  <select name="status" onchange="this.form.submit()">
+                    <option value="pending" {% if b.status == 'pending' %}selected{% endif %} data-i18n="booking_status_pending">قيد الانتظار</option>
+                    <option value="confirmed" {% if b.status == 'confirmed' %}selected{% endif %} data-i18n="booking_status_confirmed">مؤكد</option>
+                    <option value="completed" {% if b.status == 'completed' %}selected{% endif %} data-i18n="booking_status_completed">مكتمل</option>
+                    <option value="cancelled" {% if b.status == 'cancelled' %}selected{% endif %} data-i18n="booking_status_cancelled">ملغى</option>
+                  </select>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="admin-empty">
+        <p data-i18n="admin_empty">لا توجد حجوزات بعد.</p>
+        <p class="admin-empty-sub" data-i18n="admin_empty_sub">ستظهر الحجوزات هنا فور إتمام الزوار لعملية حجز.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+  // Charts are optional: if the CDN script above could not load (no
+  // network at runtime), skip silently instead of throwing (spec 12.2).
+  if (window.Chart) {
+    const bookingChart = {{ booking_chart | tojson }};
+    const revenueChart = {{ revenue_chart | tojson }};
+    const adoptionChart = {{ adoption_chart | tojson }};
+    const ratingChart = {{ rating_chart | tojson }};
+
+    new Chart(document.getElementById("chartBookingsByDay"), {
+      type: "line",
+      data: {
+        labels: bookingChart.by_day.map(r => r.day),
+        datasets: [{ label: "Bookings", data: bookingChart.by_day.map(r => r.bookings), borderColor: "#2563eb", tension: 0.3 }],
+      },
+      options: { plugins: { title: { display: true, text: "Bookings by day" } } },
+    });
+
+    new Chart(document.getElementById("chartRevenue"), {
+      type: "bar",
+      data: {
+        labels: revenueChart.map(r => r.day),
+        datasets: [{ label: "Revenue", data: revenueChart.map(r => r.revenue), backgroundColor: "#10b981" }],
+      },
+      options: { plugins: { title: { display: true, text: "Revenue by day" } } },
+    });
+
+    new Chart(document.getElementById("chartBookingsByTicket"), {
+      type: "doughnut",
+      data: {
+        labels: bookingChart.by_ticket.map(r => r.name_en),
+        datasets: [{ data: bookingChart.by_ticket.map(r => r.bookings) }],
+      },
+      options: { plugins: { title: { display: true, text: "Bookings by ticket type" } } },
+    });
+
+    new Chart(document.getElementById("chartVisitorsByTicket"), {
+      type: "doughnut",
+      data: {
+        labels: bookingChart.by_ticket.map(r => r.name_en),
+        datasets: [{ data: bookingChart.by_ticket.map(r => r.visitors) }],
+      },
+      options: { plugins: { title: { display: true, text: "Visitors by ticket type" } } },
+    });
+
+    new Chart(document.getElementById("chartAdoptions"), {
+      type: "bar",
+      data: {
+        labels: adoptionChart.map(r => r.name_en),
+        datasets: [{ label: "Adoption requests", data: adoptionChart.map(r => r.requests), backgroundColor: "#f59e0b" }],
+      },
+      options: { plugins: { title: { display: true, text: "Adoption requests by animal" } } },
+    });
+
+    new Chart(document.getElementById("chartRatings"), {
+      type: "bar",
+      data: {
+        labels: ratingChart.map(r => r.star + " ★"),
+        datasets: [{ label: "Ratings", data: ratingChart.map(r => r.n), backgroundColor: "#ef4444" }],
+      },
+      options: { plugins: { title: { display: true, text: "Ratings by star" } } },
+    });
+  }
+</script>
+</body>
+</html>

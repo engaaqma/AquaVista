@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block body_class %}has-hero{% endblock %}
+{% block content %}
+
+<section class="section-hero">
+  <div class="section-hero-media"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/family-wave.jpg') }}" alt=""></div>
+  <div class="section-hero-overlay"></div>
+  <div class="section-hero-content">
+    <h1 data-i18n="tickets_title">الأسعار والتذاكر</h1>
+    <p data-i18n="tickets_sub">لا حاجة لدفع إلكتروني - احجز الآن وادفع في الحديقة</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="grid grid-3">
+    {% for t in tickets %}
+    <div class="card ticket-card {% if t.is_family %}featured{% endif %} reveal">
+      {% if t.is_family %}<span class="ticket-featured-badge" data-i18n="ticket_featured_badge">مميزة</span>{% endif %}
+      <h3>{{ t.name_en }} — {{ t.name_ar }}</h3>
+      <div class="ticket-price">
+        {{ "%.2f"|format(t.base_price|float * (1 - (t.discount_percent|float / 100))) }} USD
+        <span data-i18n="per_person"> / للفرد</span>
+      </div>
+      {% if t.discount_percent > 0 %}
+      <div class="ticket-discount-badge">-{{ t.discount_percent|int }}%</div>
+      {% endif %}
+      <ul class="ticket-features">
+        <li>{{ t.description_ar }}</li>
+      </ul>
+      <a href="{{ url_for('booking') }}" class="btn {% if t.is_family %}btn-accent{% else %}btn-primary{% endif %} btn-block" data-i18n="book_this">احجز هذه التذكرة</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block body_class %}has-hero{% endblock %}
+{% block content %}
+
+<section class="section-hero">
+  <div class="section-hero-media"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/family-wave.jpg') }}" alt=""></div>
+  <div class="section-hero-overlay"></div>
+  <div class="section-hero-content">
+    <h1 data-i18n="events_title">الفعاليات والتقويم</h1>
+    <p data-i18n="events_sub">تعرّف على فعاليات AquaVista القادمة وخطط لزيارتك</p>
+  </div>
+</section>
+
+<section class="container reveal">
+  <div class="calendar-card">
+    <div class="calendar-head">
+      <a class="calendar-nav-btn" href="{{ url_for('events', year=prev_year, month=prev_month) }}" aria-label="Previous month">‹</a>
+      <h2 class="calendar-month-label">
+        <span data-i18n="month_{{ month }}"></span> {{ year }}
+      </h2>
+      <a class="calendar-nav-btn" href="{{ url_for('events', year=next_year, month=next_month) }}" aria-label="Next month">›</a>
+    </div>
+    <div class="calendar-weekdays">
+      <span data-i18n="day_sun">الأحد</span><span data-i18n="day_mon">الاثنين</span>
+      <span data-i18n="day_tue">الثلاثاء</span><span data-i18n="day_wed">الأربعاء</span>
+      <span data-i18n="day_thu">الخميس</span><span data-i18n="day_fri">الجمعة</span>
+      <span data-i18n="day_sat">السبت</span>
+    </div>
+    <div class="calendar-grid">
+      {% for week in weeks %}
+        {% for cell in week %}
+          {% if cell.day == 0 %}
+          <div class="calendar-cell calendar-cell--empty"></div>
+          {% else %}
+          <div class="calendar-cell {% if cell.is_today %}calendar-cell--today{% endif %}">
+            <span class="calendar-cell-num">{{ cell.day }}</span>
+            {% for e in cell.events %}
+            <button type="button" class="calendar-event expandable-card" data-detail="{{ e.description_ar }}">
+              <span class="card-body" hidden>
+                <h3>{{ e.title_en }} — {{ e.title_ar }}</h3>
+                <span class="en-name">{{ e.title_en }}</span>
+                <span class="card-meta">
+                  <span class="badge">{{ e.start_at.strftime('%H:%M') }}</span>
+                  {% if e.location %}<span class="badge">{{ e.location }}</span>{% endif %}
+                </span>
+              </span>
+              <span class="calendar-event-dot" aria-hidden="true"></span>
+              <span class="calendar-event-label">{{ e.title_en }}</span>
+            </button>
+            {% endfor %}
+          </div>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-head reveal">
+    <h2 class="section-title" style="margin:0;" data-i18n="events_list_title">الفعاليات القادمة</h2>
+  </div>
+  {% if events %}
+  <div class="grid grid-3">
+    {% for e in events %}
+    <div class="card event-card expandable-card reveal" data-detail="{{ e.description_ar }}">
+      <div class="card-img">
+        <img loading="lazy" src="{{ url_for('static', filename=e.image_path) }}" alt="{{ e.title_en }}"
+             onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/fallback.jpg') }}';">
+      </div>
+      <div class="card-body">
+        <h3>{{ e.title_en }}</h3><span class="en-name">{{ e.title_ar }}</span>
+        <p>{{ e.description_ar }}</p>
+        <div class="card-meta">
+          <span class="badge">{{ e.start_at.strftime('%Y-%m-%d') }}</span>
+          <span class="badge">{{ e.start_at.strftime('%H:%M') }} – {{ e.end_at.strftime('%H:%M') }}</span>
+          {% if e.location %}<span class="badge">{{ e.location }}</span>{% endif %}
+        </div>
+        {% if e.tickets %}
+        <p class="attraction-tickets">
+          <span data-i18n="attraction_available_with">متاحة مع:</span>
+          {% for t in e.tickets %}{{ t.name_en }} — {{ t.name_ar }}{% if not loop.last %}، {% endif %}{% endfor %}
+        </p>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="section-subtitle" data-i18n="events_none">لا توجد فعاليات معروضة حاليًا.</p>
+  {% endif %}
+</section>
+{% endblock %}

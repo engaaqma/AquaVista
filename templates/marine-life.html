@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block body_class %}has-hero{% endblock %}
+{% block content %}
+
+<section class="section-hero">
+  <div class="section-hero-media"><img loading="lazy" src="{{ url_for('static', filename='images/marine/dolphin.jpg') }}" alt=""></div>
+  <div class="section-hero-overlay"></div>
+  <div class="section-hero-content">
+    <h1 data-i18n="marine_title">الحياة البحرية</h1>
+    <p data-i18n="marine_sub">حديقة حيوانات مائية تعرّفك على كائنات البحر</p>
+  </div>
+</section>
+
+<section class="container reveal">
+  <p class="section-subtitle" data-i18n="marine_intro">قسم مخصص بالكامل لاستكشاف عالم البحار، بمعلومات موثوقة ومناسبة للعائلة عن كل كائن.</p>
+</section>
+
+<section class="container">
+  <div class="grid grid-3">
+    <div class="card expandable-card reveal" data-detail="حيوان بحري ذكي واجتماعي يعيش في مجموعات ويتميز بقدرته العالية على التواصل عبر أصوات صفير فريدة لكل فرد، ويسكن المحيطات والبحار الدافئة حول العالم.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/marine/dolphin.jpg') }}" alt="Dolphin"></div>
+      <div class="card-body">
+        <h3>الدلفين</h3><span class="en-name">Dolphin</span>
+        <p>حيوان بحري ذكي واجتماعي يعيش في مجموعات ويتميز بقدرته العالية على التواصل.</p>
+        <p><strong data-i18n="habitat_label">الموطن:</strong> المحيطات والبحار الدافئة</p>
+        <p><strong data-i18n="fact_label">معلومة مميزة:</strong> يتواصل عبر أصوات صفير فريدة لكل فرد.</p>
+      </div>
+    </div>
+
+    <div class="card expandable-card reveal" data-detail="من أقدم الكائنات البحرية على وجه الأرض، ويلعب دورًا مهمًا في توازن النظام البيئي البحري داخل جميع محيطات العالم. بعض أنواعه تعيش أكثر من 70 عامًا.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/marine/shark.jpg') }}" alt="Shark"></div>
+      <div class="card-body">
+        <h3>القرش</h3><span class="en-name">Shark</span>
+        <p>من أقدم الكائنات البحرية، ويلعب دورًا مهمًا في توازن النظام البيئي البحري.</p>
+        <p><strong data-i18n="habitat_label">الموطن:</strong> جميع محيطات العالم</p>
+        <p><strong data-i18n="fact_label">معلومة مميزة:</strong> بعض الأنواع تعيش أكثر من 70 عامًا.</p>
+      </div>
+    </div>
+
+    <div class="card expandable-card reveal" data-detail="كائن بحري هادئ يقطع مسافات طويلة بين مناطق التغذية والتعشيش في البحار الاستوائية والمعتدلة، ويعود دومًا إلى نفس الشاطئ الذي ولد فيه.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/marine/turtle.jpg') }}" alt="Sea Turtle"></div>
+      <div class="card-body">
+        <h3>السلحفاة البحرية</h3><span class="en-name">Sea Turtle</span>
+        <p>كائن بحري هادئ يقطع مسافات طويلة بين مناطق التغذية والتعشيش.</p>
+        <p><strong data-i18n="habitat_label">الموطن:</strong> البحار الاستوائية والمعتدلة</p>
+        <p><strong data-i18n="fact_label">معلومة مميزة:</strong> تعود دومًا إلى نفس الشاطئ الذي ولدت فيه.</p>
+      </div>
+    </div>
+
+    <div class="card expandable-card reveal" data-detail="طائر بحري لا يطير، لكنه سباح ماهر ويعيش في مجموعات كبيرة في المناطق الباردة والساحلية. يتشارك الأبوان في رعاية البيض بالتناوب.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/marine/penguin.jpg') }}" alt="Penguin"></div>
+      <div class="card-body">
+        <h3>البطريق</h3><span class="en-name">Penguin</span>
+        <p>طائر بحري لا يطير، لكنه سباح ماهر ويعيش في مجموعات كبيرة.</p>
+        <p><strong data-i18n="habitat_label">الموطن:</strong> المناطق الباردة والساحلية</p>
+        <p><strong data-i18n="fact_label">معلومة مميزة:</strong> يتشارك الأبوان في رعاية البيض بالتناوب.</p>
+      </div>
+    </div>
+
+    <div class="card expandable-card reveal" data-detail="كائن بحري رقيق يتحرك مع التيارات المائية بحركة انسيابية هادئة في جميع محيطات العالم. بعض الأنواع لا تملك دماغًا أو قلبًا على الإطلاق.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/marine/jellyfish.jpg') }}" alt="Jellyfish"></div>
+      <div class="card-body">
+        <h3>قنديل البحر</h3><span class="en-name">Jellyfish</span>
+        <p>كائن بحري رقيق يتحرك مع التيارات المائية بحركة انسيابية هادئة.</p>
+        <p><strong data-i18n="habitat_label">الموطن:</strong> جميع محيطات العالم</p>
+        <p><strong data-i18n="fact_label">معلومة مميزة:</strong> بعض الأنواع لا تملك دماغًا أو قلبًا.</p>
+      </div>
+    </div>
+
+    <div class="card expandable-card reveal" data-detail="أسماك ملونة تعيش بالقرب من الشعاب المرجانية الاستوائية وتضفي حيوية على المشهد البحري. ألوانها الزاهية تساعدها على التمويه والتواصل.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/marine/tropical-fish.jpg') }}" alt="Tropical Fish"></div>
+      <div class="card-body">
+        <h3>الأسماك الاستوائية</h3><span class="en-name">Tropical Fish</span>
+        <p>أسماك ملونة تعيش بالقرب من الشعاب المرجانية وتضفي حيوية على المشهد البحري.</p>
+        <p><strong data-i18n="habitat_label">الموطن:</strong> الشعاب المرجانية الاستوائية</p>
+        <p><strong data-i18n="fact_label">معلومة مميزة:</strong> ألوانها تساعدها على التمويه والتواصل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container reveal">
+  <h2 class="section-title" data-i18n="adopt_section_title">تبنَّ صديقك البحري 💙</h2>
+  <p class="section-subtitle" data-i18n="adopt_section_sub">بعض الكائنات لا تستطيع أن تتحدث، لكنها تستطيع أن تترك أثرًا في قلبك. اختر صديقك البحري وساهم في رعايته وحماية الحياة البحرية.</p>
+  <div class="adopt-cards-grid">
+    {% for animal in animals %}
+    <div class="adopt-card">
+      <div class="card-img">
+        <img loading="lazy" src="{{ animal_image_url(animal.image_path) }}"
+             onerror="this.onerror=null;this.src='{{ animal_image_url(animal.fallback_path) }}';"
+             alt="{{ animal.name_en }}">
+      </div>
+      <div class="adopt-card-body">
+        <h3>{{ animal.name_en }} — {{ animal.name_ar }}</h3>
+        <span class="en-name">{{ animal.species_en }} — {{ animal.species_ar }}</span>
+        <p class="adopt-card-desc">{{ animal.short_description_ar }}</p>
+        <span class="adopt-card-price">${{ "%.2f"|format(animal.adoption_price|float) }}</span>
+        <a href="{{ url_for('adopt_animal', animal_id=animal.id) }}" class="btn btn-accent" data-i18n="adopt_button">تبنَّ الآن</a>
+      </div>
+    </div>
+    {% else %}
+    <p data-i18n="adopt_none_available">لا تتوفر حاليًا حيوانات متاحة للتبني.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container reveal">
+  <div class="did-you-know">
+    <div class="did-you-know-icon"><svg class="av-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><circle cx="12" cy="8" r="0.6" fill="currentColor" stroke="none"/></svg></div>
+    <div>
+      <h3 data-i18n="did_you_know_title">هل تعلم؟</h3>
+      {% if fact %}
+      <p>{{ fact.fact_ar }}</p>
+      {% else %}
+      <p data-i18n="did_you_know_text">بعض أنواع قنديل البحر لا تملك دماغًا أو قلبًا على الإطلاق، وبعض أنواع القروش قد تعيش أكثر من 70 عامًا.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

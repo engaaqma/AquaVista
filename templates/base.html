@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+<script>
+/* Anti-flash: set the saved theme before CSS paints anything, so a
+   refresh never shows Aqua for a frame before jumping to the saved
+   theme (spec sec. 29). Deliberately tiny, synchronous, and never
+   touches any data besides this one localStorage key. */
+(function () {
+  try {
+    var t = localStorage.getItem('aquavista_theme');
+    if (t && t !== 'aqua') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="page_title">AquaVista Water Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=20260909-sidebar5">
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+{% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+<a href="#main-content" class="skip-link" data-i18n="skip_to_content">تخطَّ إلى المحتوى</a>
+
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="{{ url_for('index') }}" class="brand">
+      <span class="brand-icon">
+        <svg class="brand-drop" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 6c0 0 12 22 12 22h-6.5L20 17.5 14.5 28H8C8 28 20 6 20 6Z" fill="#fff"/>
+          <path d="M11 23c4-3.5 14-3.5 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="brand-name">AquaVista</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <div class="nav-links-head">
+        <span class="nav-links-brand">
+          <span class="brand-icon brand-icon--sm" aria-hidden="true">
+            <svg class="brand-drop" viewBox="0 0 40 40" focusable="false">
+              <path d="M20 6c0 0 12 22 12 22h-6.5L20 17.5 14.5 28H8C8 28 20 6 20 6Z" fill="#fff"/>
+              <path d="M11 23c4-3.5 14-3.5 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+            </svg>
+          </span>
+          <span class="nav-links-title">AquaVista</span>
+        </span>
+        <button class="nav-close" id="navClose" aria-label="Close menu" type="button">✕</button>
+      </div>
+
+      <div class="nav-links-scroll">
+        <div class="nav-links-main">
+          <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}" data-i18n="nav_home">الرئيسية</a>
+          <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}" data-i18n="nav_about">من نحن</a>
+          <a href="{{ url_for('attractions') }}" class="{{ 'active' if request.endpoint == 'attractions' }}" data-i18n="nav_attractions">الألعاب</a>
+          <a href="{{ url_for('marine_life') }}" class="{{ 'active' if request.endpoint == 'marine_life' }}" data-i18n="nav_marine">الحياة البحرية</a>
+          <a href="{{ url_for('events') }}" class="{{ 'active' if request.endpoint == 'events' }}" data-i18n="nav_events">الفعاليات</a>
+          <a href="{{ url_for('tickets') }}" class="{{ 'active' if request.endpoint == 'tickets' }}" data-i18n="nav_tickets">التذاكر</a>
+        </div>
+
+        <div class="nav-links-secondary">
+          <span class="nav-links-secondary-label" data-i18n="nav_more">المزيد</span>
+          <a href="{{ url_for('gallery') }}" class="{{ 'active' if request.endpoint == 'gallery' }}" data-i18n="nav_gallery">المعرض</a>
+          <a href="{{ url_for('contact') }}" class="{{ 'active' if request.endpoint == 'contact' }}" data-i18n="nav_contact">تواصل معنا</a>
+        </div>
+      </div>
+
+      <a href="{{ url_for('booking') }}" class="btn btn-accent nav-links-cta" data-i18n="nav_book">احجز الآن</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">EN / عربي</button>
+      <a href="{{ url_for('booking') }}" class="btn btn-accent" data-i18n="nav_book">احجز الآن</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" type="button">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for message in messages %}
+        <p class="flash-message">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% if weekly_events %}
+<div class="weekly-banner" id="weeklyBanner">
+  {% for e in weekly_events %}
+  <div class="weekly-banner-item">
+    <div class="weekly-banner-icon" aria-hidden="true">
+      <svg class="av-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    </div>
+    <div class="weekly-banner-body">
+      <strong>{{ e.title_en }} — {{ e.title_ar }}</strong>
+      <span>{{ e.start_at.strftime('%Y-%m-%d') }} · {{ e.start_at.strftime('%H:%M') }} — {{ e.description_ar }}</span>
+    </div>
+    <a href="{{ url_for('events') }}" class="weekly-banner-link" data-i18n="weekly_banner_details">التفاصيل</a>
+  </div>
+  {% endfor %}
+  <button type="button" class="weekly-banner-close" id="weeklyBannerClose" aria-label="Close">✕</button>
+</div>
+{% endif %}
+
+<main id="main-content">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="brand footer-brand">
+        <span class="brand-icon">
+          <svg class="brand-drop" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <path d="M20 6c0 0 12 22 12 22h-6.5L20 17.5 14.5 28H8C8 28 20 6 20 6Z" fill="#fff"/>
+            <path d="M11 23c4-3.5 14-3.5 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+          </svg>
+        </span>
+        <span class="brand-name">AquaVista</span>
+      </div>
+      <p data-i18n="footer_desc">حديقة مائية وحياة بحرية تجمع بين المرح والمعرفة لكل العائلة.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_links">روابط</h4>
+      <a href="{{ url_for('about') }}" data-i18n="nav_about">من نحن</a>
+      <a href="{{ url_for('attractions') }}" data-i18n="nav_attractions">الألعاب</a>
+      <a href="{{ url_for('marine_life') }}" data-i18n="nav_marine">الحياة البحرية</a>
+      <a href="{{ url_for('events') }}" data-i18n="nav_events">الفعاليات</a>
+      <a href="{{ url_for('tickets') }}" data-i18n="nav_tickets">التذاكر</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_hours">ساعات العمل</h4>
+      <p data-i18n="footer_hours_value">يوميًا: 9 صباحًا - 8 مساءً</p>
+      <h4 data-i18n="footer_contact">تواصل</h4>
+      <p data-i18n="footer_contact_value">bassem771091728@gmail.com · 779065977</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-i18n="footer_copyright">© 2026 AquaVista Water Park. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<div class="card-modal-overlay" id="cardModalOverlay">
+  <div class="card-modal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <button class="card-modal-close" id="cardModalClose" aria-label="Close">✕</button>
+    <div class="card-modal-media"><img id="cardModalImg" src="" alt=""></div>
+    <div class="card-modal-body">
+      <span class="card-modal-eyebrow" id="cardModalEyebrow" style="display:none;"></span>
+      <h3 id="cardModalTitle"></h3>
+      <div class="card-modal-badges" id="cardModalBadges"></div>
+      <p id="cardModalDesc"></p>
+    </div>
+  </div>
+</div>
+
+<div class="form-toast-overlay" id="formToastOverlay">
+  <div class="form-toast" role="dialog" aria-modal="true" aria-labelledby="formToastTitle">
+    <div class="form-toast-icon">
+      <svg class="av-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 10v5"/><circle cx="12" cy="18" r="0.6" fill="currentColor" stroke="none"/></svg>
+    </div>
+    <h4 id="formToastTitle" data-i18n="toast_missing_title">بيانات ناقصة</h4>
+    <p id="formToastMessage" data-i18n="toast_missing_text">هناك حقول فارغة أو غير صحيحة. الرجاء إكمال البيانات المطلوبة قبل تأكيد الحجز.</p>
+    <button type="button" class="btn btn-primary" id="formToastClose" data-i18n="toast_ok">حسنًا</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

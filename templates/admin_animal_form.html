@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="admin_animals_title">Animals - AquaVista Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/jpeg">
+</head>
+<body class="admin-body">
+
+<header class="admin-topbar">
+  <div class="container">
+    <div class="brand">
+      <span class="brand-icon">
+        <svg class="brand-drop" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 6c0 0 12 22 12 22h-6.5L20 17.5 14.5 28H8C8 28 20 6 20 6Z" fill="#fff"/>
+          <path d="M11 23c4-3.5 14-3.5 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="brand-name">AquaVista Admin</span>
+    </div>
+    <nav class="admin-page-nav">
+      <a href="{{ url_for('admin_dashboard') }}" data-i18n="admin_nav_dashboard">لوحة التحكم</a>
+      <a href="{{ url_for('admin_tickets') }}" data-i18n="admin_tickets">إدارة التذاكر</a>
+      <a href="{{ url_for('admin_attractions') }}" data-i18n="admin_attractions">إدارة الألعاب</a>
+      <a href="{{ url_for('admin_events') }}" data-i18n="admin_events">إدارة الفعاليات</a>
+      <a href="{{ url_for('admin_ratings') }}" data-i18n="admin_ratings">إدارة التقييمات</a>
+      <a href="{{ url_for('admin_animals') }}" class="active" data-i18n="admin_animals">إدارة الحيوانات</a>
+      <a href="{{ url_for('admin_adoptions') }}" data-i18n="admin_adoptions">طلبات التبني</a>
+      <a href="{{ url_for('admin_reports') }}" data-i18n="admin_reports">التقارير</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="lang-switch" id="langSwitch" type="button">EN / عربي</button>
+      <a href="{{ url_for('admin_logout') }}" class="admin-logout-btn" data-i18n="admin_logout">تسجيل الخروج</a>
+    </div>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for message in messages %}
+        <p class="flash-message">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main class="admin-main">
+  <div class="container">
+    <div class="admin-page-head">
+      <h1>{% if animal %}<span data-i18n="admin_animal_edit_title">تعديل حيوان</span>{% else %}<span data-i18n="admin_animal_add">إضافة حيوان</span>{% endif %}</h1>
+      <a href="{{ url_for('admin_animals') }}" class="btn btn-outline-dark" data-i18n="admin_back_to_list">العودة إلى القائمة</a>
+    </div>
+
+    <form method="POST" class="admin-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name_en" data-i18n="admin_ticket_name_en">الاسم بالإنجليزية</label>
+          <input type="text" id="name_en" name="name_en" value="{{ (form.name_en if form else (animal.name_en if animal else '')) }}">
+        </div>
+        <div class="form-group">
+          <label for="name_ar" data-i18n="admin_ticket_name_ar">الاسم بالعربية</label>
+          <input type="text" id="name_ar" name="name_ar" value="{{ (form.name_ar if form else (animal.name_ar if animal else '')) }}">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="species_en" data-i18n="admin_animal_species_en">النوع بالإنجليزية</label>
+          <input type="text" id="species_en" name="species_en" value="{{ (form.species_en if form else (animal.species_en if animal else '')) }}">
+        </div>
+        <div class="form-group">
+          <label for="species_ar" data-i18n="admin_animal_species_ar">النوع بالعربية</label>
+          <input type="text" id="species_ar" name="species_ar" value="{{ (form.species_ar if form else (animal.species_ar if animal else '')) }}">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="age" data-i18n="admin_animal_age">العمر</label>
+          <input type="number" min="0" id="age" name="age" value="{{ (form.age if form else (animal.age if animal and animal.age is not none else '')) }}">
+        </div>
+        <div class="form-group">
+          <label for="gender" data-i18n="admin_animal_gender">الجنس</label>
+          <select id="gender" name="gender">
+            {% set current_gender = (form.gender if form else (animal.gender if animal else '')) %}
+            <option value="" {% if not current_gender %}selected{% endif %}>—</option>
+            <option value="male" {% if current_gender == 'male' %}selected{% endif %}>Male</option>
+            <option value="female" {% if current_gender == 'female' %}selected{% endif %}>Female</option>
+            <option value="unknown" {% if current_gender == 'unknown' %}selected{% endif %}>Unknown</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="short_description_en" data-i18n="admin_animal_short_en">وصف قصير بالإنجليزية</label>
+        <textarea id="short_description_en" name="short_description_en" rows="2">{{ (form.short_description_en if form else (animal.short_description_en if animal else '')) }}</textarea>
+      </div>
+      <div class="form-group">
+        <label for="short_description_ar" data-i18n="admin_animal_short_ar">وصف قصير بالعربية</label>
+        <textarea id="short_description_ar" name="short_description_ar" rows="2">{{ (form.short_description_ar if form else (animal.short_description_ar if animal else '')) }}</textarea>
+      </div>
+      <div class="form-group">
+        <label for="description_en" data-i18n="admin_ticket_desc_en">الوصف بالإنجليزية</label>
+        <textarea id="description_en" name="description_en" rows="3">{{ (form.description_en if form else (animal.description_en if animal else '')) }}</textarea>
+      </div>
+      <div class="form-group">
+        <label for="description_ar" data-i18n="admin_ticket_desc_ar">الوصف بالعربية</label>
+        <textarea id="description_ar" name="description_ar" rows="3">{{ (form.description_ar if form else (animal.description_ar if animal else '')) }}</textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="adoption_price" data-i18n="admin_animal_price">سعر التبني ($)</label>
+          <input type="number" step="0.01" min="0" id="adoption_price" name="adoption_price"
+                 value="{{ (form.adoption_price if form else (animal.adoption_price if animal else '0.00')) }}">
+        </div>
+        <div class="form-group">
+          <label for="adoption_level" data-i18n="admin_animal_level">مستوى التبني</label>
+          {% set current_level = (form.adoption_level if form else (animal.adoption_level if animal else 'basic')) %}
+          <select id="adoption_level" name="adoption_level">
+            <option value="basic" {% if current_level == 'basic' %}selected{% endif %}>Basic</option>
+            <option value="standard" {% if current_level == 'standard' %}selected{% endif %}>Standard</option>
+            <option value="premium" {% if current_level == 'premium' %}selected{% endif %}>Premium</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="image_path" data-i18n="admin_attraction_image">مسار الصورة</label>
+          <input type="text" id="image_path" name="image_path" placeholder="images/marine/dolphin.jpg"
+                 value="{{ (form.image_path if form else (animal.image_path if animal else '')) }}">
+        </div>
+        <div class="form-group">
+          <label for="fallback_path" data-i18n="admin_attraction_fallback">صورة بديلة عند الفشل</label>
+          <input type="text" id="fallback_path" name="fallback_path" placeholder="images/fallback.jpg"
+                 value="{{ (form.fallback_path if form else (animal.fallback_path if animal else 'images/fallback.jpg')) }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="status" data-i18n="admin_animal_status">حالة التوفر</label>
+        {% set current_status = (form.status if form else (animal.status if animal else 'available')) %}
+        <select id="status" name="status">
+          <option value="available" {% if current_status == 'available' %}selected{% endif %}>Available</option>
+          <option value="unavailable" {% if current_status == 'unavailable' %}selected{% endif %}>Unavailable</option>
+          <option value="featured" {% if current_status == 'featured' %}selected{% endif %}>Featured</option>
+        </select>
+      </div>
+
+      <div class="admin-checkbox-group">
+        <label><input type="checkbox" name="featured" {% if (form and form.get('featured') == 'on') or (not form and animal and animal.featured) %}checked{% endif %}> <span data-i18n="admin_animal_featured">مميز في الصفحة</span></label>
+      </div>
+
+      <button type="submit" class="btn btn-accent btn-block" data-i18n="admin_save">حفظ</button>
+    </form>
+  </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

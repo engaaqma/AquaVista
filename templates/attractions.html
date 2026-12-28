@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block body_class %}has-hero{% endblock %}
+{% block content %}
+
+<section class="section-hero">
+  <div class="section-hero-media"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/ocean-rush.jpg') }}" alt=""></div>
+  <div class="section-hero-overlay"></div>
+  <div class="section-hero-content">
+    <h1 data-i18n="attractions_title">الألعاب المائية</h1>
+    <p data-i18n="attractions_sub">منزلقات، أمواج، ومغامرات لكل الأعمار</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" data-filter="all" data-i18n="filter_all">الكل</button>
+    <button class="filter-btn" data-filter="family" data-i18n="filter_family">عائلية</button>
+    <button class="filter-btn" data-filter="kids" data-i18n="filter_kids">أطفال</button>
+    <button class="filter-btn" data-filter="adventure" data-i18n="filter_adventure">مغامرات</button>
+    <button class="filter-btn" data-filter="waves" data-i18n="filter_waves">أمواج</button>
+    <button class="filter-btn" data-filter="slides" data-i18n="filter_slides">منزلقات</button>
+  </div>
+
+  <div class="grid grid-3">
+    {% for a in attractions %}
+    <div class="card attraction-card expandable-card reveal" data-category="{{ a.zone }}" data-detail="{{ a.description_ar }}">
+      <div class="card-img">
+        <img loading="lazy" src="{{ url_for('static', filename=a.image_path) }}" alt="{{ a.name_en }}"
+             onerror="this.onerror=null;this.src='{{ url_for('static', filename=a.fallback_path or 'images/fallback.jpg') }}';">
+      </div>
+      <div class="card-body">
+        <h3>{{ a.name_en }}</h3><span class="en-name">{{ a.name_ar }}</span>
+        <p>{{ a.description_ar }}</p>
+        <div class="card-meta">
+          {% if a.difficulty == 'high' %}
+          <span class="badge badge-accent" data-i18n="level_high">مرتفع</span><span class="level-meter level-high" aria-hidden="true"><span class="level-meter-track"><span class="level-meter-bar filled"></span><span class="level-meter-bar filled"></span><span class="level-meter-bar filled"></span></span></span>
+          {% elif a.difficulty == 'medium' %}
+          <span class="badge" data-i18n="level_medium">متوسط</span><span class="level-meter level-medium" aria-hidden="true"><span class="level-meter-track"><span class="level-meter-bar filled"></span><span class="level-meter-bar filled"></span><span class="level-meter-bar"></span></span></span>
+          {% else %}
+          <span class="badge" data-i18n="level_easy">سهل</span><span class="level-meter level-easy" aria-hidden="true"><span class="level-meter-track"><span class="level-meter-bar filled"></span><span class="level-meter-bar"></span><span class="level-meter-bar"></span></span></span>
+          {% endif %}
+          {% if a.age_limit %}
+          <span class="badge">{{ a.age_limit }}+</span>
+          {% else %}
+          <span class="badge" data-i18n="age_all">لجميع الأعمار</span>
+          {% endif %}
+        </div>
+        {% if a.tickets %}
+        <p class="attraction-tickets">
+          <span data-i18n="attraction_available_with">متاحة مع:</span>
+          {% for t in a.tickets %}{{ t.name_en }} — {{ t.name_ar }}{% if not loop.last %}، {% endif %}{% endfor %}
+        </p>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="section-hero">
+  <div class="section-hero-media"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/family-wave.jpg') }}" alt=""></div>
+  <div class="section-hero-overlay"></div>
+  <div>
+    <h1 data-i18n="booking_title">احجز زيارتك</h1>
+    <p data-i18n="booking_sub">املأ النموذج وستصلك رسالة تأكيد فورية</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="lookup-box reveal">
+    <h2 data-i18n="lookup_title">تحقق من حجزك</h2>
+    <p data-i18n="lookup_sub">أدخل رقم الحجز أو بريدك الإلكتروني للاطلاع على تفاصيل حجزك</p>
+    <form method="GET" action="{{ url_for('booking_lookup') }}" class="lookup-form">
+      <input type="text" name="query" data-i18n-placeholder="lookup_placeholder"
+             placeholder="مثال: AQV-20260903-0001 أو بريدك الإلكتروني"
+             value="{{ lookup_query if lookup_query else '' }}">
+      <button type="submit" class="btn btn-primary" data-i18n="lookup_btn">بحث</button>
+    </form>
+
+    {% if lookup_searched %}
+      {% if lookup_results %}
+        <div class="lookup-results">
+          {% for b in lookup_results %}
+          <div class="lookup-result-card">
+            <div class="row"><span data-i18n="label_booking_code">رقم الحجز</span><strong>{{ b.booking_code }}</strong></div>
+            <div class="row"><span data-i18n="label_name">الاسم الكامل</span><strong>{{ b.full_name }}</strong></div>
+            <div class="row"><span data-i18n="label_date">تاريخ الزيارة</span><strong>{{ b.visit_date }}</strong></div>
+            <div class="row"><span data-i18n="label_ticket">نوع التذكرة</span><strong>{{ b.ticket_label }}</strong></div>
+            <div class="row"><span data-i18n="label_quantity">عدد التذاكر</span><strong>{{ b.quantity }}</strong></div>
+            <div class="row"><span data-i18n="label_total">الإجمالي</span><strong>{{ b.total_price }}</strong></div>
+            <a class="btn btn-primary btn-block" href="{{ url_for('booking_edit', booking_code=b.booking_code) }}" data-i18n="edit_link">تعديل الحجز</a>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="lookup-empty" data-i18n="lookup_not_found">لم يتم العثور على أي حجز مطابق لهذه البيانات.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+<section class="container">
+  <div class="booking-wrap reveal">
+    <div class="booking-steps" aria-hidden="true">
+      <span class="booking-step"><span class="booking-step-num">01</span><span data-i18n="booking_step1">الزيارة</span></span>
+      <span class="booking-step"><span class="booking-step-num">02</span><span data-i18n="booking_step2">التذكرة</span></span>
+      <span class="booking-step"><span class="booking-step-num">03</span><span data-i18n="booking_step3">البيانات</span></span>
+      <span class="booking-step"><span class="booking-step-num">04</span><span data-i18n="booking_step4">التأكيد</span></span>
+    </div>
+    <form id="bookingForm" method="POST" action="{{ url_for('booking') }}" novalidate>
+      <div class="form-group">
+        <label for="full_name" data-i18n="label_name">الاسم الكامل</label>
+        <input type="text" id="full_name" name="full_name" value="{{ form.full_name if form else '' }}">
+        <div class="field-error" id="err_full_name"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone" data-i18n="label_phone">رقم الهاتف</label>
+          <input type="tel" id="phone" name="phone" value="{{ form.phone if form else '' }}">
+          <div class="field-error" id="err_phone"></div>
+        </div>
+        <div class="form-group">
+          <label for="email" data-i18n="label_email">البريد الإلكتروني</label>
+          <input type="email" id="email" name="email" value="{{ form.email if form else '' }}">
+          <div class="field-error" id="err_email"></div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="visit_date" data-i18n="label_date">تاريخ الزيارة</label>
+          <input type="date" id="visit_date" name="visit_date" min="{{ today }}" value="{{ form.visit_date if form else '' }}">
+          <div class="field-error" id="err_visit_date"></div>
+        </div>
+        <div class="form-group">
+          <label for="ticket_id" data-i18n="label_ticket">نوع التذكرة</label>
+          <select id="ticket_id" name="ticket_id">
+            {% for t in tickets %}
+            <option value="{{ t.id }}" data-unit-price="{{ "%.2f"|format(t.base_price|float * (1 - (t.discount_percent|float / 100))) }}"
+                    {% if form and form.ticket_id == t.id|string %}selected{% endif %}>
+              {{ t.name_en }} — {{ t.name_ar }} ({{ "%.2f"|format(t.base_price|float * (1 - (t.discount_percent|float / 100))) }} USD)
+            </option>
+            {% endfor %}
+          </select>
+          <div class="field-error" id="err_ticket_type"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity" data-i18n="label_quantity">عدد التذاكر</label>
+        <input type="number" id="quantity" name="quantity" min="1" value="{{ form.quantity if form else 1 }}">
+        <div class="field-error" id="err_quantity"></div>
+      </div>
+
+      <div class="total-box">
+        <span data-i18n="label_total">الإجمالي</span>
+        <span id="totalDisplay">0</span>
+      </div>
+
+      <button type="submit" class="btn btn-accent btn-block" id="bookingSubmitBtn" data-i18n="btn_confirm">تأكيد الحجز</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+{% endblock %}

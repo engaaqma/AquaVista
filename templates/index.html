@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% block body_class %}has-hero{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-media"><img src="{{ url_for('static', filename='images/hero/hero.jpg') }}" alt="" fetchpriority="high"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-bubbles">
+    <span class="bubble" style="width:40px;height:40px;left:10%;animation-delay:0s;"></span>
+    <span class="bubble" style="width:60px;height:60px;left:25%;animation-delay:2s;"></span>
+    <span class="bubble" style="width:30px;height:30px;left:45%;animation-delay:4s;"></span>
+    <span class="bubble" style="width:50px;height:50px;left:65%;animation-delay:1s;"></span>
+    <span class="bubble" style="width:35px;height:35px;left:80%;animation-delay:3s;"></span>
+    <span class="bubble" style="width:45px;height:45px;left:90%;animation-delay:5s;"></span>
+  </div>
+  <div class="hero-content">
+    <span class="hero-eyebrow" data-i18n="hero_eyebrow">AquaVista Water Park</span>
+    <h1 data-i18n="hero_title">اكتشف عالمًا من الماء والمغامرة</h1>
+    <p data-i18n="hero_subtitle">ألعاب مائية مثيرة، حياة بحرية آسرة، ويوم عائلي لن ينسى.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('booking') }}" class="btn btn-accent" data-i18n="hero_book">احجز الآن</a>
+      <a href="{{ url_for('attractions') }}" class="btn btn-outline" data-i18n="hero_explore">استكشف الحديقة</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <svg class="av-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3 6.2 21l1.5-6.6L2.5 9.8l6.7-.6L12 3l2.8 6.2 6.7.6-5.2 4.6L18 21z"/></svg>
+    <span data-i18n="hero_badge_text">تقييم 4.8 من +12,000 زائر</span>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <svg class="av-icon" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+  </div>
+  <div class="hero-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,45 L1440,90 L0,90 Z"></path></svg>
+  </div>
+</section>
+
+<section class="container reveal">
+  <h2 class="section-title" data-i18n="home_intro_title">أهلًا بك في AquaVista</h2>
+  <p class="section-subtitle" data-i18n="home_intro_text">حديقة مائية عصرية تجمع بين المغامرة والاسترخاء والتعرف على الحياة البحرية.</p>
+</section>
+
+<section class="container">
+  <div class="section-head reveal">
+    <h2 class="section-title" style="margin:0;" data-i18n="home_attractions_title">أبرز الألعاب المائية</h2>
+    <a href="{{ url_for('attractions') }}" class="btn btn-primary" data-i18n="section_view_all">عرض الكل</a>
+  </div>
+  <div class="grid grid-4">
+    <div class="card expandable-card reveal" data-detail="منزلق مائي سريع مصمم لعشاق الإثارة والمغامرة، بارتفاعات وانحناءات تمنحك دفعة أدرينالين حقيقية من البداية حتى النهاية. مناسب للزوار من عمر 12 سنة فما فوق، وتحت إشراف فريق سلامة متكامل طوال الوقت.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/ocean-rush.jpg') }}" alt="Ocean Rush slide"></div>
+      <div class="card-body"><h3>Ocean Rush</h3><p data-i18n-key="d1">منزلق مائي سريع للمغامرات.</p></div>
+    </div>
+    <div class="card expandable-card reveal" data-detail="منطقة أمواج صناعية واسعة تحاكي أمواج البحر الحقيقية بشكل آمن ومريح، مثالية لقضاء وقت ممتع مع جميع أفراد العائلة من الصغار إلى الكبار في أجواء بحرية حقيقية.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/family-wave.jpg') }}" alt="Family Wave pool"></div>
+      <div class="card-body"><h3>Family Wave</h3><p>منطقة أمواج مناسبة للعائلات.</p></div>
+    </div>
+    <div class="card expandable-card reveal" data-detail="منطقة مائية مخصصة للأطفال الصغار، بعمق مياه آمن وألعاب مائية ملونة ومراقبة مستمرة، لتمنح أطفالك تجربة مرحة وآمنة تمامًا بينما يستكشفون عالم الماء لأول مرة.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/kids-splash.jpg') }}" alt="Kids Splash zone"></div>
+      <div class="card-body"><h3>Kids Splash</h3><p>منطقة آمنة وممتعة للأطفال.</p></div>
+    </div>
+    <div class="card expandable-card reveal" data-detail="برج مائي ضخم يضم عدة منزلقات بمستويات إثارة مختلفة، من المنزلقات الهادئة إلى الأكثر حدة، بحيث يجد كل زائر المنزلق المناسب لمستوى مغامرته المفضل.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/aqua-tower.jpg') }}" alt="Aqua Tower slides"></div>
+      <div class="card-body"><h3>Aqua Tower</h3><p>مجموعة منزلقات ومغامرات مائية.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="container section-tint">
+  <div class="section-head reveal">
+    <h2 class="section-title" style="margin:0;" data-i18n="home_marine_title">أبرز الحياة البحرية</h2>
+    <a href="{{ url_for('marine_life') }}" class="btn btn-primary" data-i18n="section_view_all">عرض الكل</a>
+  </div>
+  <div class="grid grid-4">
+    <div class="card expandable-card reveal" data-detail="حيوان بحري ذكي واجتماعي يعيش في مجموعات ويتميز بقدرته العالية على التواصل عبر أصوات صفير فريدة لكل فرد. يعيش في المحيطات والبحار الدافئة حول العالم.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/marine/dolphin.jpg') }}" alt="Dolphin"></div>
+      <div class="card-body"><h3>Dolphin — الدلفين</h3></div>
+    </div>
+    <div class="card expandable-card reveal" data-detail="من أقدم الكائنات البحرية على وجه الأرض، ويلعب دورًا مهمًا في توازن النظام البيئي البحري. بعض أنواعه تعيش أكثر من 70 عامًا.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/marine/shark.jpg') }}" alt="Shark"></div>
+      <div class="card-body"><h3>Shark — القرش</h3></div>
+    </div>
+    <div class="card expandable-card reveal" data-detail="كائن بحري هادئ يقطع مسافات طويلة بين مناطق التغذية والتعشيش، ويعود دومًا إلى نفس الشاطئ الذي ولد فيه. يعيش في البحار الاستوائية والمعتدلة.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/marine/turtle.jpg') }}" alt="Sea Turtle"></div>
+      <div class="card-body"><h3>Sea Turtle — السلحفاة البحرية</h3></div>
+    </div>
+    <div class="card expandable-card reveal" data-detail="طائر بحري لا يطير، لكنه سباح ماهر ويعيش في مجموعات كبيرة. يتشارك الأبوان في رعاية البيض بالتناوب، ويعيش في المناطق الباردة والساحلية.">
+      <div class="card-img"><img loading="lazy" src="{{ url_for('static', filename='images/marine/penguin.jpg') }}" alt="Penguin"></div>
+      <div class="card-body"><h3>Penguin — البطريق</h3></div>
+    </div>
+  </div>
+</section>
+
+<section class="container reveal">
+  <h2 class="section-title" data-i18n="home_stats_title">AquaVista بالأرقام</h2>
+  <div class="stats-grid">
+    <div class="stat-box"><div class="stat-number" data-counter="20">0</div><div class="stat-label" data-i18n="stat_attractions">لعبة ومرفق مائي</div></div>
+    <div class="stat-box"><div class="stat-number" data-counter="15">0</div><div class="stat-label" data-i18n="stat_animals">نوع من الحياة البحرية</div></div>
+    <div class="stat-box"><div class="stat-number" data-counter="500000">0</div><div class="stat-label" data-i18n="stat_visitors">زائر سنويًا</div></div>
+    <div class="stat-box"><div class="stat-number" data-counter="10">0</div><div class="stat-label" data-i18n="stat_years">سنوات من المرح</div></div>
+  </div>
+</section>
+
+<section class="container reveal">
+  <h2 class="section-title" data-i18n="plan_visit_title">خطط لزيارتك</h2>
+  <div class="grid grid-4">
+    <a href="{{ url_for('attractions') }}" class="plan-card">
+      <div class="plan-card-icon"><svg class="av-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="2.6"/><circle cx="17" cy="8" r="2.2"/><path d="M2 21v-1c0-3 2.7-5 6-5s6 2 6 5v1"/><path d="M14.5 21v-1c0-2.2-1.3-4-3.3-4.7"/></svg></div>
+      <h3 data-i18n="plan_family">عائلة</h3>
+    </a>
+    <a href="{{ url_for('attractions') }}" class="plan-card">
+      <div class="plan-card-icon"><svg class="av-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 12 5l8 14"/><path d="M9 14h6"/></svg></div>
+      <h3 data-i18n="plan_adventure">مغامرة</h3>
+    </a>
+    <a href="{{ url_for('marine_life') }}" class="plan-card">
+      <div class="plan-card-icon"><svg class="av-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c4-6 14-8 18-4-2 1-3 2-3 4s1 3 3 4c-4 4-14 2-18-4Z"/><path d="M14 12h.01"/></svg></div>
+      <h3 data-i18n="plan_marine">حياة بحرية</h3>
+    </a>
+    <a href="{{ url_for('attractions') }}" class="plan-card">
+      <div class="plan-card-icon"><svg class="av-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div>
+      <h3 data-i18n="plan_relax">استرخاء</h3>
+    </a>
+  </div>
+</section>
+
+<section class="container reveal">
+  <div class="live-status-card">
+    <div class="live-status-head">
+      <h2 data-i18n="live_status_title">AquaVista الآن</h2>
+      <span class="live-status-badge"><span class="live-dot" aria-hidden="true"></span><span data-i18n="live_status_open">مفتوح</span></span>
+    </div>
+    <p class="live-status-hours" data-i18n="footer_hours_value">يوميًا: 9 صباحًا - 8 مساءً</p>
+    <ul class="live-status-list">
+      <li><span data-i18n="live_status_water">الألعاب المائية</span><span class="live-status-value" data-i18n="live_status_available">متاح</span></li>
+      <li><span data-i18n="live_status_marine">المنطقة البحرية</span><span class="live-status-value" data-i18n="live_status_available">متاح</span></li>
+      <li><span data-i18n="live_status_family">مناطق العائلة</span><span class="live-status-value" data-i18n="live_status_available">متاح</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="container reveal section-tint">
+  <h2 class="section-title" data-i18n="home_gallery_title">لمحة من المعرض</h2>
+  <div class="grid grid-4">
+    <div class="gallery-item"><img loading="lazy" src="{{ url_for('static', filename='images/gallery/home-gallery-waterpark.jpg') }}" alt="Gallery preview 1"></div>
+    <div class="gallery-item"><img loading="lazy" src="{{ url_for('static', filename='images/gallery/home-gallery-marine.jpg') }}" alt="Gallery preview 2"></div>
+    <div class="gallery-item"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/family-wave.jpg') }}" alt="Gallery preview 3"></div>
+    <div class="gallery-item"><img loading="lazy" src="{{ url_for('static', filename='images/gallery/home-gallery-turtle.jpg') }}" alt="Gallery preview 4"></div>
+  </div>
+</section>
+
+<section class="container reveal">
+  <div class="section-head reveal">
+    <h2 class="section-title" style="margin:0;" data-i18n="events_title">الفعاليات والتقويم</h2>
+    <a href="{{ url_for('events') }}" class="btn btn-primary" data-i18n="section_view_all">عرض الكل</a>
+  </div>
+  <div class="calendar-card">
+    <div class="calendar-head">
+      <h2 class="calendar-month-label"><span data-i18n="month_{{ month }}"></span> {{ year }}</h2>
+    </div>
+    <div class="calendar-weekdays">
+      <span data-i18n="day_sun">الأحد</span><span data-i18n="day_mon">الاثنين</span>
+      <span data-i18n="day_tue">الثلاثاء</span><span data-i18n="day_wed">الأربعاء</span>
+      <span data-i18n="day_thu">الخميس</span><span data-i18n="day_fri">الجمعة</span>
+      <span data-i18n="day_sat">السبت</span>
+    </div>
+    <div class="calendar-grid">
+      {% for week in weeks %}
+        {% for cell in week %}
+          {% if cell.day == 0 %}
+          <div class="calendar-cell calendar-cell--empty"></div>
+          {% else %}
+          <div class="calendar-cell {% if cell.is_today %}calendar-cell--today{% endif %}">
+            <span class="calendar-cell-num">{{ cell.day }}</span>
+            {% for e in cell.events %}
+            <button type="button" class="calendar-event expandable-card" data-detail="{{ e.description_ar }}">
+              <span class="card-body" hidden>
+                <h3>{{ e.title_en }} — {{ e.title_ar }}</h3>
+                <span class="en-name">{{ e.title_en }}</span>
+                <span class="card-meta">
+                  <span class="badge">{{ e.start_at.strftime('%H:%M') }}</span>
+                  {% if e.location %}<span class="badge">{{ e.location }}</span>{% endif %}
+                </span>
+              </span>
+              <span class="calendar-event-dot" aria-hidden="true"></span>
+              <span class="calendar-event-label">{{ e.title_en }}</span>
+            </button>
+            {% endfor %}
+          </div>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="container reveal" id="ratings">
+  <h2 class="section-title" data-i18n="ratings_title">آراء زوارنا</h2>
+  <p class="section-subtitle" data-i18n="ratings_sub">قيّم تجربتك وشاركنا رأيك.</p>
+
+  <div class="ratings-section">
+    <form method="POST" action="{{ url_for('submit_rating') }}" class="rating-form-card" novalidate>
+      <h3 data-i18n="ratings_form_title" style="margin-top:0;">قيّم تجربتك</h3>
+      <div class="form-group">
+        <label for="rating_name" data-i18n="ratings_field_name">الاسم</label>
+        <input type="text" id="rating_name" name="name">
+      </div>
+      <div class="star-rating-input">
+        <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+        <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+        <input type="radio" id="star3" name="rating" value="3" checked><label for="star3">★</label>
+        <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+        <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+      </div>
+      <div class="form-group">
+        <label for="rating_comment" data-i18n="ratings_field_comment">التعليق</label>
+        <textarea id="rating_comment" name="comment" rows="3"></textarea>
+      </div>
+      <button type="submit" class="btn btn-accent" data-i18n="ratings_submit">إرسال التقييم</button>
+    </form>
+
+    {% if ratings %}
+    <div class="rating-cards-grid">
+      {% for r in ratings %}
+      <div class="rating-card">
+        <div class="rating-stars">{{ "★" * r.rating }}{{ "☆" * (5 - r.rating) }}</div>
+        <p class="rating-comment">{{ r.comment }}</p>
+        <div class="rating-name">{{ r.name }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta reveal">
+  <h2 data-i18n="home_cta_title">جاهز ليوم مليء بالمرح؟</h2>
+  <p data-i18n="home_cta_text">احجز مكانك الآن ولا تفوت التجربة.</p>
+  <a href="{{ url_for('booking') }}" class="btn btn-accent" data-i18n="hero_book">احجز الآن</a>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close" type="button">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+{% endblock %}

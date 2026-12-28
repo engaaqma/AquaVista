@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="admin_events_title">Events - AquaVista Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/jpeg">
+</head>
+<body class="admin-body">
+
+<header class="admin-topbar">
+  <div class="container">
+    <div class="brand">
+      <span class="brand-icon">
+        <svg class="brand-drop" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 6c0 0 12 22 12 22h-6.5L20 17.5 14.5 28H8C8 28 20 6 20 6Z" fill="#fff"/>
+          <path d="M11 23c4-3.5 14-3.5 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="brand-name">AquaVista Admin</span>
+    </div>
+    <nav class="admin-page-nav">
+      <a href="{{ url_for('admin_dashboard') }}" data-i18n="admin_nav_dashboard">لوحة التحكم</a>
+      <a href="{{ url_for('admin_tickets') }}" data-i18n="admin_tickets">إدارة التذاكر</a>
+      <a href="{{ url_for('admin_attractions') }}" data-i18n="admin_attractions">إدارة الألعاب</a>
+      <a href="{{ url_for('admin_events') }}" class="active" data-i18n="admin_events">إدارة الفعاليات</a>
+      <a href="{{ url_for('admin_ratings') }}" data-i18n="admin_ratings">إدارة التقييمات</a>
+      <a href="{{ url_for('admin_animals') }}" data-i18n="admin_animals">إدارة الحيوانات</a>
+      <a href="{{ url_for('admin_adoptions') }}" data-i18n="admin_adoptions">طلبات التبني</a>
+      <a href="{{ url_for('admin_reports') }}" data-i18n="admin_reports">التقارير</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="lang-switch" id="langSwitch" type="button">EN / عربي</button>
+      <a href="{{ url_for('admin_logout') }}" class="admin-logout-btn" data-i18n="admin_logout">تسجيل الخروج</a>
+    </div>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for message in messages %}
+        <p class="flash-message">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main class="admin-main">
+  <div class="container">
+    <div class="admin-page-head">
+      <h1 data-i18n="admin_events">إدارة الفعاليات</h1>
+      <a href="{{ url_for('admin_event_new') }}" class="btn btn-accent" data-i18n="admin_event_add">إضافة فعالية</a>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th data-i18n="admin_event_col_title">العنوان</th>
+            <th data-i18n="admin_event_col_start">البداية</th>
+            <th data-i18n="admin_event_col_end">النهاية</th>
+            <th data-i18n="admin_event_col_location">المكان</th>
+            <th data-i18n="admin_ticket_col_status">الحالة</th>
+            <th data-i18n="admin_ticket_col_actions">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in events %}
+          <tr>
+            <td data-label="Title">{{ e.title_en }} — {{ e.title_ar }}</td>
+            <td data-label="Start">{{ e.start_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td data-label="End">{{ e.end_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td data-label="Location">{{ e.location or "—" }}</td>
+            <td data-label="Status">
+              {% if e.active %}
+              <span class="admin-badge admin-badge--active" data-i18n="admin_status_active">مفعّلة</span>
+              {% else %}
+              <span class="admin-badge admin-badge--inactive" data-i18n="admin_status_inactive">معطّلة</span>
+              {% endif %}
+            </td>
+            <td data-label="Actions">
+              <div class="admin-row-actions">
+                <a href="{{ url_for('admin_event_edit', event_id=e.id) }}" class="btn btn-primary btn-sm" data-i18n="admin_edit">تعديل</a>
+                <form method="POST" action="{{ url_for('admin_event_toggle', event_id=e.id) }}">
+                  <button type="submit" class="btn btn-outline-dark btn-sm">
+                    {% if e.active %}<span data-i18n="admin_deactivate">تعطيل</span>{% else %}<span data-i18n="admin_activate">تفعيل</span>{% endif %}
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

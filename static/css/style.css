@@ -1,0 +1,1327 @@
+/* =========================================================
+   AquaVista Water Park -- style.css
+   CSS is responsible for all visual design, responsiveness,
+   and animation. Python never touches presentation.
+   ========================================================= */
+
+:root {
+  /* ---- AquaVista brand palette: Oceanic Luxury Adventure ---- */
+  --deep-ocean: #062B3A;
+  --deep-ocean-2: #073B4C;
+  --aqua: #18B7C9;
+  --light-aqua: #BFE9E3;   /* Seafoam */
+  --ocean-blue: #087EA4;
+  --white: #FFFFFF;
+  --soft-bg: #F6FBFA;      /* Pearl */
+  --ink: #102A33;
+  --muted: #61747B;
+  --coral: #FF8066;        /* emotional accent -- used sparingly */
+  --coral-dark: #E9694F;
+  --accent: var(--coral);  /* primary booking CTA accent */
+
+  --font-ar: 'Cairo', 'Tajawal', sans-serif;
+  --font-en: 'Poppins', 'Inter', sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 30px rgba(6, 43, 58, 0.08);
+  --shadow-hover: 0 18px 40px rgba(6, 43, 58, 0.16);
+  --shadow-modal: 0 30px 80px rgba(6, 43, 58, 0.35);
+  --transition: 0.3s ease;
+  --transition-fast: 0.18s ease;
+  --transition-slow: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+
+  /* ---- Theme system (spec 15): generic token aliases layered on top of
+     the brand palette above, so [data-theme] blocks below can override
+     a small, predictable set of names without renaming anything the
+     rest of the stylesheet already depends on. Themes are pure CSS --
+     no data/content ever changes with them (spec 15.4). ---- */
+  --primary: var(--deep-ocean);
+  --secondary: var(--ocean-blue);
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --background: var(--soft-bg);
+  --surface: var(--white);
+  --text: var(--ink);
+  --border: #e2e8f0;
+
+  /* Always-white text/icon color for use on colored or image
+     backgrounds (hero, footer, CTA buttons, banners, navbar-on-hero).
+     Deliberately NEVER overridden per theme -- kept separate from
+     --white/--surface, which DO change per theme, so dark themes
+     don't accidentally turn "white text on a dark hero" into
+     unreadable dark-on-dark text (see theme blocks below). */
+  --text-inverse: #ffffff;
+
+  --shadow-sm: 0 4px 14px rgba(6, 43, 58, 0.08);
+  --shadow-md: var(--shadow-soft);
+  --shadow-lg: var(--shadow-hover);
+}
+
+/* ---------- Themes (spec 15.3) ----------
+   Applied via [data-theme] on <html>, set from static/js/main.js and
+   remembered in localStorage (spec 15.4). "Aqua" is the default look
+   already defined above, so it needs no override block. */
+
+:root[data-theme="ocean-midnight"] {
+  --deep-ocean: #060d17; --deep-ocean-2: #0b1826; --ocean-blue: #3ea6d8;
+  --aqua: #2fd1c9; --light-aqua: #123244; --white: #101b28; --soft-bg: #0a1420;
+  --ink: #e7f1f7; --muted: #93a8b8; --coral: #ff9d80; --coral-dark: #ff8066;
+  --border: #1f3040; --primary: var(--deep-ocean); --secondary: var(--ocean-blue);
+  --background: var(--soft-bg); --surface: var(--white); --text: var(--ink);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.45); --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="coral-breeze"] {
+  /* Coral + Sand + Soft Cream + Deep Teal -- reworked so the theme
+     isn't dominated by orange (spec sec. 10, Theme 3): the secondary
+     brand color is now a deep teal instead of another shade of orange,
+     with coral reserved for the CTA accent only. */
+  --deep-ocean: #6b3a2a; --deep-ocean-2: #7a4530; --ocean-blue: #1f6f78;
+  --aqua: #e7a96a; --light-aqua: #f3d9c6; --white: #fffaf5; --soft-bg: #fff3e9;
+  --ink: #3d2418; --muted: #8a6a5a; --coral: #ff6f59; --coral-dark: #e0563f;
+  --border: #f3d9c6; --primary: var(--deep-ocean); --secondary: var(--ocean-blue);
+  --background: var(--soft-bg); --surface: var(--white); --text: var(--ink);
+}
+
+:root[data-theme="pearl-coast"] {
+  /* Pearl / Soft Sand / Ocean Blue / Muted Gold / Deep Teal -- light
+     luxury resort identity (spec sec. 10, Theme 4). */
+  --deep-ocean: #274b4d; --deep-ocean-2: #2f5b5d; --ocean-blue: #3d7a8c;
+  --aqua: #c9a961; --light-aqua: #e9e2d3; --white: #fffdf9; --soft-bg: #f7f3ea;
+  --ink: #2b2a25; --muted: #7a7468; --coral: #c9a961; --coral-dark: #b3924f;
+  --border: #e6ddc9; --primary: var(--deep-ocean); --secondary: var(--ocean-blue);
+  --background: var(--soft-bg); --surface: var(--white); --text: var(--ink);
+}
+
+:root[data-theme="tropical-lagoon"] {
+  /* Turquoise / Emerald / Deep Teal / Warm Sand -- tropical family
+     resort identity (spec sec. 10, Theme 5). */
+  --deep-ocean: #0b3d3a; --deep-ocean-2: #0f4d47; --ocean-blue: #12897a;
+  --aqua: #2dd4bf; --light-aqua: #c9f0e6; --white: #fbfdf9; --soft-bg: #eefaf3;
+  --ink: #0f2e2a; --muted: #5c7d74; --coral: #f2a154; --coral-dark: #d98a3f;
+  --border: #d7ede2; --primary: var(--deep-ocean); --secondary: var(--ocean-blue);
+  --background: var(--soft-bg); --surface: var(--white); --text: var(--ink);
+}
+
+:root[data-theme="arctic-marine"] {
+  /* Ice Blue / Silver / Deep Navy / White -- cold-ocean marine
+     science identity (spec sec. 10, Theme 6). */
+  --deep-ocean: #0d2338; --deep-ocean-2: #14314d; --ocean-blue: #4f7ea8;
+  --aqua: #a9d6e5; --light-aqua: #e4eef3; --white: #ffffff; --soft-bg: #f4f8fa;
+  --ink: #16232e; --muted: #667685; --coral: #f4a15f; --coral-dark: #db8a49;
+  --border: #dbe7ee; --primary: var(--deep-ocean); --secondary: var(--ocean-blue);
+  --background: var(--soft-bg); --surface: var(--white); --text: var(--ink);
+}
+
+/* ---------- Theme picker (injected next to the language switch
+   button by main.js -- see spec sec. 8) ---------- */
+.theme-picker { position: relative; display: inline-flex; }
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--soft-bg); border: 1.5px solid var(--light-aqua); color: var(--ocean-blue);
+  padding: 9px 16px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.82rem;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+.theme-toggle:hover { background: var(--light-aqua); border-color: var(--ocean-blue); transform: translateY(-1px); }
+.theme-toggle .av-icon { width: 16px; height: 16px; }
+
+.theme-menu {
+  position: absolute; top: calc(100% + 10px); inset-inline-end: 0; z-index: 300;
+  width: min(300px, 86vw); max-height: 70vh; overflow-y: auto;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg); padding: 14px;
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.98); pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+}
+.theme-menu.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
+.theme-menu-head { margin-bottom: 10px; padding: 2px 6px 10px; border-bottom: 1px solid var(--border); }
+.theme-menu-head strong { display: block; font-size: 0.95rem; color: var(--deep-ocean); }
+.theme-menu-head span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.theme-options { display: flex; flex-direction: column; gap: 2px; }
+.theme-option {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: start;
+  padding: 9px 8px; border-radius: var(--radius-md); background: transparent; color: var(--text);
+  transition: background var(--transition-fast);
+}
+.theme-option:hover, .theme-option:focus-visible { background: var(--soft-bg); }
+.theme-option-dot {
+  flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center; transition: border-color var(--transition-fast);
+}
+.theme-option-dot::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ocean-blue); opacity: 0; transition: opacity var(--transition-fast); }
+.theme-option[aria-checked="true"] .theme-option-dot { border-color: var(--ocean-blue); }
+.theme-option[aria-checked="true"] .theme-option-dot::after { opacity: 1; }
+.theme-option-swatch {
+  flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5);
+}
+.theme-option-text { display: flex; flex-direction: column; gap: 1px; }
+.theme-option-name { font-weight: 700; font-size: 0.88rem; }
+.theme-option-desc { font-size: 0.75rem; color: var(--muted); }
+
+@media (max-width: 480px) {
+  .theme-menu { position: fixed; inset-inline: 12px; top: auto; bottom: 12px; width: auto; max-height: 60vh; }
+  .theme-toggle-label { display: none; }
+  .theme-toggle { padding: 9px 12px; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html[lang="ar"] body { font-family: var(--font-ar); }
+html[lang="en"] body { font-family: var(--font-en); }
+
+body {
+  color: var(--ink);
+  background: var(--soft-bg);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+svg { display: block; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Section rhythm (spec sec. 19) ----------
+   Body is --soft-bg by default, so every plain section already reads
+   as "soft tinted." To avoid every section looking identical, a
+   handful of sections get a full-bleed --white band behind them --
+   a genuine light/tinted alternation instead of two tints of the same
+   color. Pure CSS (no markup restructuring, no extra wrapper divs):
+   the band is a ::before pseudo-element sized to the viewport and
+   painted behind the section's own content, so .container's max-width
+   and padding stay exactly as they were for every child. */
+.section-tint { position: relative; }
+.section-tint::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 100vw; transform: translateX(-50%);
+  background: var(--white); z-index: -1;
+}
+
+/* Reusable icon sizing for inline SVG icons (replaces color-emoji icons) */
+.av-icon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.av-icon--solid { fill: currentColor; stroke: none; }
+
+:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
+
+/* Skip-to-content link (spec sec. 32): invisible until keyboard-focused,
+   then jumps above the navbar (z-index 100) so it's never hidden. */
+.skip-link {
+  position: fixed; top: -60px; inset-inline-start: 12px; z-index: 1100;
+  background: var(--deep-ocean); color: #fff; padding: 12px 20px;
+  border-radius: var(--radius-sm); font-weight: 700; transition: top var(--transition-fast);
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.btn-accent { background: var(--accent); color: var(--text-inverse); box-shadow: 0 10px 24px rgba(255, 128, 102, 0.35); }
+.btn-accent:hover { background: var(--coral-dark); transform: translateY(-3px); box-shadow: 0 16px 32px rgba(255, 128, 102, 0.4); }
+.btn-outline { background: transparent; border: 2px solid var(--text-inverse); color: var(--text-inverse); }
+.btn-outline:hover { background: var(--text-inverse); color: var(--ocean-blue); }
+.btn-primary { background: var(--ocean-blue); color: var(--text-inverse); }
+.btn-primary:hover { background: var(--deep-ocean); transform: translateY(-3px); }
+.btn-block { width: 100%; text-align: center; }
+
+/* ---------- Navbar ---------- */
+:root { --navbar-h: 76px; --navbar-h-compact: 70px; }
+body { padding-top: var(--navbar-h); }
+body.has-hero { padding-top: 0; }
+
+.navbar {
+  position: fixed; top: 0; inset-inline: 0; z-index: 200;
+  min-height: var(--navbar-h);
+  /* Theme-aware glass: --surface already changes per [data-theme] block,
+     so this automatically becomes a dark glass panel in Ocean Midnight,
+     a sand-toned one in Pearl Coast, etc. without per-theme overrides. */
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid color-mix(in srgb, var(--deep-ocean) 8%, transparent);
+  transition: box-shadow var(--transition), background var(--transition), border-color var(--transition);
+}
+.navbar.scrolled {
+  box-shadow: var(--shadow-md);
+  background: color-mix(in srgb, var(--surface) 97%, transparent);
+}
+.navbar-inner {
+  max-width: 1320px; margin: 0 auto; padding: 16px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  flex-wrap: nowrap;
+}
+
+/* Hero overlay state (spec 5): still a readable glass panel, never
+   fully transparent -- fixes navbar disappearing at the top of "/" . */
+body.has-hero .navbar:not(.scrolled) {
+  background: color-mix(in srgb, var(--deep-ocean) 45%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--text-inverse) 16%, transparent);
+  box-shadow: none;
+}
+/* Scoped to >=768px: below that, .nav-links becomes the off-canvas
+   sidebar with its own permanent dark gradient background, so it must
+   NOT inherit this hero-only white-text treatment (that previously
+   made sidebar links invisible: white text on a near-white sidebar). */
+@media (min-width: 768px) {
+  body.has-hero .navbar:not(.scrolled) .nav-links a { color: var(--text-inverse); }
+  body.has-hero .navbar:not(.scrolled) .nav-links a:hover { background: rgba(255, 255, 255, 0.14); color: var(--text-inverse); }
+}
+body.has-hero .navbar:not(.scrolled) .brand-name { background: none; color: var(--text-inverse); -webkit-text-fill-color: var(--text-inverse); }
+body.has-hero .navbar:not(.scrolled) .lang-switch { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.45); color: var(--text-inverse); }
+body.has-hero .navbar:not(.scrolled) .theme-toggle { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.45); color: var(--text-inverse); }
+body.has-hero .navbar:not(.scrolled) .hamburger { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.45); }
+body.has-hero .navbar:not(.scrolled) .hamburger span { background: var(--text-inverse); }
+
+/* Brand */
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.35rem; color: var(--deep-ocean); letter-spacing: -0.2px; }
+.brand-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(140deg, var(--ocean-blue), var(--aqua));
+  box-shadow: 0 6px 16px rgba(0, 119, 182, 0.35);
+  transition: transform var(--transition);
+}
+.brand:hover .brand-icon { transform: rotate(-8deg) scale(1.05); }
+.brand-drop { width: 22px; height: 22px; }
+.brand-icon--sm { width: 34px; height: 34px; border-radius: 10px; }
+.brand-icon--sm .brand-drop { width: 18px; height: 18px; }
+.brand-name { background: linear-gradient(90deg, var(--deep-ocean), var(--ocean-blue)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+
+/* Desktop nav links */
+.nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.nav-links-head, .nav-links-cta, .nav-links-secondary-label { display: none; }
+/* On desktop the sidebar's grouping wrappers must not affect layout --
+   their <a> children stay direct flex items of .nav-links, exactly as
+   before the sidebar redesign, so the horizontal desktop nav is unchanged. */
+.nav-links-scroll, .nav-links-main, .nav-links-secondary { display: contents; }
+.nav-links a {
+  font-weight: 600; font-size: 0.96rem; position: relative;
+  padding: 10px 16px; border-radius: 999px; color: var(--deep-ocean);
+  transition: background var(--transition), color var(--transition);
+}
+.nav-links a:hover { background: rgba(0, 180, 216, 0.12); color: var(--ocean-blue); }
+.nav-links a::after {
+  content: ""; position: absolute; bottom: 3px; left: 50%; width: 0; height: 2px;
+  background: var(--accent); border-radius: 2px; transform: translateX(50%);
+  transition: width var(--transition);
+}
+.nav-links a:hover::after { width: 22px; }
+.nav-links a.active { background: rgba(0, 180, 216, 0.16); color: var(--ocean-blue); font-weight: 800; }
+.nav-links a.active::after { width: 22px; }
+@media (min-width: 768px) {
+  body.has-hero .navbar:not(.scrolled) .nav-links a.active { background: rgba(255, 255, 255, 0.22); color: var(--text-inverse); }
+}
+
+.navbar-actions { display: flex; align-items: center; gap: 12px; }
+.lang-switch {
+  background: var(--soft-bg); border: 1.5px solid var(--light-aqua);
+  padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.82rem;
+  letter-spacing: 0.3px; color: var(--ocean-blue); transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+.lang-switch:hover { background: var(--light-aqua); border-color: var(--ocean-blue); transform: translateY(-1px); }
+.navbar-actions .btn-accent { padding: 11px 24px; font-size: 0.92rem; }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 42px; height: 42px; border-radius: 12px; background: var(--soft-bg);
+  border: 1.5px solid var(--light-aqua); transition: background var(--transition);
+}
+.hamburger:hover { background: var(--light-aqua); }
+.hamburger span { display: block; height: 2.5px; width: 20px; margin: 0 auto; background: var(--deep-ocean); border-radius: 2px; transition: var(--transition); }
+.hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* Mobile off-canvas backdrop */
+.nav-backdrop {
+  position: fixed; inset: 0; background: rgba(7, 27, 34, 0.55);
+  opacity: 0; pointer-events: none; transition: opacity var(--transition);
+  z-index: 150; backdrop-filter: blur(2px);
+}
+.nav-backdrop.open { opacity: 1; pointer-events: auto; }
+
+/* ---------- Flash messages ---------- */
+.flash-box { max-width: 700px; margin: 16px auto 0; padding: 0 24px; }
+body.has-hero .flash-box { margin-top: calc(var(--navbar-h) + 16px); position: relative; z-index: 5; }
+.flash-message {
+  background: #FFF3CD; border: 1px solid var(--accent); color: #7a5300;
+  padding: 12px 18px; border-radius: var(--radius-md); margin-bottom: 8px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  text-align: center; color: var(--text-inverse); overflow: hidden;
+  background: linear-gradient(160deg, var(--deep-ocean), var(--ocean-blue) 60%, var(--aqua));
+}
+.hero-media { position: absolute; inset: 0; z-index: 0; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; opacity: 0.55; transform: scale(1.02); }
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(6,43,58,0.55) 0%, rgba(6,43,58,0.35) 40%, rgba(6,43,58,0.75) 100%),
+              linear-gradient(115deg, rgba(6,43,58,0.65), rgba(8,126,164,0.35) 55%, rgba(24,183,201,0.25));
+}
+.hero-bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.bubble {
+  position: absolute; bottom: -100px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18); animation: float 12s infinite ease-in;
+}
+.hero-content { position: relative; z-index: 2; max-width: 760px; padding: calc(var(--navbar-h) + 24px) 24px 24px; }
+/* When a weekly banner precedes <main>, it already provides the fixed-navbar
+   clearance (see body.has-hero .weekly-banner margin-top below), so the Hero
+   itself must not ALSO add navbar-h padding on top of that -- this was the
+   cause of the Navbar/Banner/Hero spacing bug described in the spec (sec. 6). */
+.weekly-banner:not(.is-closed) + main .hero-content { padding-top: 24px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px;
+  padding: 7px 18px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.4px;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(6px);
+}
+.hero-content h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; margin-bottom: 18px; text-wrap: balance; }
+.hero-content p { font-size: 1.15rem; margin-bottom: 32px; opacity: 0.95; }
+.hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* Decorative wave divider at the base of the Hero, transitioning into the page background */
+.hero-wave { position: absolute; bottom: -1px; inset-inline: 0; z-index: 2; line-height: 0; pointer-events: none; }
+.hero-wave svg { width: 100%; height: auto; display: block; }
+.hero-wave path { fill: var(--soft-bg); }
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute; bottom: 46px; inset-inline: 0; z-index: 2;
+  display: flex; justify-content: center; color: rgba(255, 255, 255, 0.85);
+  animation: heroScrollBounce 2.2s ease-in-out infinite;
+}
+.hero-scroll .av-icon { width: 22px; height: 22px; }
+@keyframes heroScrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+
+/* Floating stat chip */
+.hero-badge {
+  position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px); border-radius: var(--radius-md); padding: 12px 18px;
+  bottom: 120px; inset-inline-start: 6%; color: var(--text-inverse); font-weight: 700; font-size: 0.9rem;
+}
+.hero-badge .av-icon { width: 20px; height: 20px; color: var(--light-aqua); }
+@media (max-width: 900px) { .hero-badge { display: none; } }
+
+.section-hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+  color: var(--text-inverse); background: linear-gradient(160deg, var(--deep-ocean), var(--ocean-blue) 60%, var(--aqua));
+  position: relative; padding: 24px; overflow: hidden;
+}
+.section-hero-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.section-hero-media img { display:block; width:100%; height:100%; min-width:100%; min-height:100%; object-fit:cover; object-position:center center; opacity:0.55; transform:scale(1.02); will-change:transform; }
+.section-hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(6,43,58,0.55) 0%, rgba(6,43,58,0.35) 40%, rgba(6,43,58,0.75) 100%),
+              linear-gradient(115deg, rgba(6,43,58,0.65), rgba(8,126,164,0.35) 55%, rgba(24,183,201,0.25));
+}
+.section-hero-content { position: relative; z-index: 2; max-width: 760px; padding: calc(var(--navbar-h) + 24px) 24px 24px; }
+.weekly-banner:not(.is-closed) + main .section-hero-content { padding-top: 24px; }
+.section-hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; margin-bottom: 18px; text-wrap: balance; }
+.section-hero p { font-size: 1.15rem; opacity: 0.95; max-width: 620px; margin: 0 auto; }
+
+/* ---------- Generic sections ---------- */
+section { padding: 80px 0; }
+.section-title { text-align: center; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 12px; color: var(--deep-ocean); }
+.section-subtitle { text-align: center; max-width: 620px; margin: 0 auto 48px; color: var(--muted); }
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Cards grid ---------- */
+.grid { display: grid; gap: 28px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+.card {
+  background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-soft); transition: transform var(--transition), box-shadow var(--transition);
+  display: flex; flex-direction: column;
+}
+.card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+.card-img { height: 210px; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.card:hover .card-img img { transform: scale(1.08); }
+.card-body { padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-body h3 { font-size: 1.2rem; font-weight: 700; }
+.card-body .en-name { font-size: 0.85rem; color: var(--ocean-blue); font-weight: 600; }
+.attraction-tickets { margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
+.card-body p { color: var(--muted); font-size: 0.95rem; }
+.card-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
+.badge {
+  display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+  background: var(--light-aqua); color: var(--deep-ocean);
+}
+.badge-accent { background: var(--accent); color: var(--deep-ocean); }
+
+/* ---------- Stats ---------- */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+.stat-box { background: var(--white); border-radius: var(--radius-md); padding: 30px 16px; box-shadow: var(--shadow-soft); }
+.stat-number { font-size: 2.4rem; font-weight: 800; color: var(--ocean-blue); }
+.stat-label { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+
+/* ---------- CTA ---------- */
+.cta {
+  background: linear-gradient(120deg, var(--ocean-blue), var(--aqua));
+  color: var(--text-inverse); text-align: center; border-radius: var(--radius-lg);
+  padding: 60px 24px; margin: 0 24px;
+}
+.cta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+.cta p { margin-bottom: 24px; opacity: 0.95; }
+
+/* ---------- About ---------- */
+.about-block { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 60px; }
+.about-block img { border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
+.about-block h2 { font-size: 1.8rem; margin-bottom: 14px; color: var(--deep-ocean); }
+.features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.feature-item { text-align: center; padding: 26px 18px; background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); }
+.feature-icon { font-size: 2.2rem; margin-bottom: 12px; }
+
+/* ---------- Filters ---------- */
+.filter-bar { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+.filter-btn {
+  background: var(--white); border: 2px solid var(--light-aqua); color: var(--ocean-blue);
+  padding: 10px 22px; border-radius: 999px; font-weight: 600; transition: var(--transition);
+}
+.filter-btn.active, .filter-btn:hover { background: var(--ocean-blue); color: var(--text-inverse); border-color: var(--ocean-blue); }
+
+/* ---------- Tickets ---------- */
+.ticket-card { text-align: center; padding: 40px 26px; }
+.ticket-card.featured { border: 3px solid var(--accent); position: relative; }
+.ticket-featured-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: var(--text-inverse); font-size: 0.78rem; font-weight: 700;
+  padding: 5px 18px; border-radius: 999px; box-shadow: 0 6px 16px rgba(255,128,102,0.4);
+}
+.ticket-price { font-size: 2.6rem; font-weight: 800; color: var(--ocean-blue); margin: 14px 0 4px; }
+.ticket-price span { font-size: 1rem; color: var(--muted); font-weight: 500; }
+.ticket-features { text-align: start; margin: 20px 0; }
+.ticket-features li { padding: 6px 0; color: var(--muted); }
+.ticket-features li::before { content: "✓ "; color: var(--aqua); font-weight: 700; }
+
+/* ---------- Booking form ---------- */
+.booking-wrap { max-width: 640px; margin: 0 auto; background: var(--white); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-soft); }
+.form-group { margin-bottom: 22px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 8px; }
+.form-group input, .form-group select {
+  width: 100%; padding: 13px 16px; border: 2px solid var(--light-aqua); border-radius: var(--radius-md);
+  font-size: 1rem; font-family: inherit; transition: border-color var(--transition);
+  background: var(--soft-bg); color: var(--deep-ocean);
+}
+.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--ocean-blue); }
+.field-error { color: #d62828; font-size: 0.85rem; margin-top: 6px; min-height: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.total-box {
+  background: var(--soft-bg); border-radius: var(--radius-md); padding: 18px 22px;
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-weight: 700;
+}
+.total-box span:last-child { font-size: 1.5rem; color: var(--ocean-blue); }
+
+/* ---------- Booking lookup ---------- */
+.lookup-box { max-width: 640px; margin: 0 auto 40px; background: var(--white); border-radius: var(--radius-lg); padding: 32px 40px; box-shadow: var(--shadow-soft); }
+.lookup-box h2 { margin-bottom: 6px; }
+.lookup-box > p { color: var(--muted); margin-bottom: 18px; }
+.lookup-form { display: flex; gap: 12px; }
+.lookup-form input {
+  flex: 1; padding: 13px 16px; border: 2px solid var(--light-aqua); border-radius: var(--radius-md);
+  font-size: 1rem; font-family: inherit; background: var(--soft-bg); color: var(--deep-ocean);
+}
+.lookup-form input:focus { outline: none; border-color: var(--ocean-blue); }
+.lookup-form .btn { white-space: nowrap; }
+.lookup-results { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+.lookup-result-card { background: var(--soft-bg); border-radius: var(--radius-md); padding: 18px 20px; }
+.lookup-result-card .row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--light-aqua); font-size: 0.95rem; }
+.lookup-result-card .row:last-child { border-bottom: none; }
+.lookup-empty { margin-top: 18px; color: var(--muted); }
+@media (max-width: 600px) { .lookup-form { flex-direction: column; } }
+
+/* ---------- Success page / digital ticket ---------- */
+.success-wrap { max-width: 560px; margin: 60px auto; background: var(--white); border-radius: var(--radius-lg); padding: 48px; text-align: center; box-shadow: var(--shadow-soft); }
+.success-icon {
+  width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 50%;
+  background: linear-gradient(140deg, var(--aqua), var(--ocean-blue)); color: var(--text-inverse);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 14px 30px rgba(8, 126, 164, 0.3);
+}
+.success-icon .av-icon { width: 38px; height: 38px; stroke-width: 2.4; }
+.success-details { text-align: start; background: var(--soft-bg); border-radius: var(--radius-md); padding: 22px; }
+.success-details .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--light-aqua); }
+.success-details .row:last-child { border-bottom: none; }
+
+.ticket-card-digital {
+  text-align: start; margin: 26px 0; border-radius: var(--radius-lg); overflow: hidden;
+  border: 1.5px dashed var(--light-aqua); box-shadow: var(--shadow-soft);
+}
+.ticket-card-digital-top {
+  background: linear-gradient(120deg, var(--deep-ocean), var(--ocean-blue));
+  color: var(--text-inverse); padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.ticket-card-digital-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.ticket-confirmed-badge {
+  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35);
+  padding: 5px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+}
+.ticket-card-digital .success-details { border-radius: 0; }
+.ticket-card-digital-code {
+  text-align: center; padding: 14px; font-family: 'Poppins', monospace; letter-spacing: 3px;
+  font-weight: 700; color: var(--ocean-blue); background: var(--white); font-size: 1.05rem;
+  border-top: 1px dashed var(--light-aqua);
+}
+.success-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.btn-outline-dark { border-color: var(--light-aqua); color: var(--ocean-blue); }
+.btn-outline-dark:hover { background: var(--soft-bg); color: var(--deep-ocean); }
+
+/* ---------- Gallery ---------- */
+.gallery-item { border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); cursor: pointer; }
+.gallery-item img { height: 220px; width: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.gallery-item:hover img { transform: scale(1.1); }
+.lightbox {
+  position: fixed; inset: 0; background: rgba(7, 59, 76, 0.92); display: none;
+  align-items: center; justify-content: center; z-index: 999; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 85vh; border-radius: var(--radius-md); }
+.lightbox-close {
+  position: absolute; top: 24px; inset-inline-end: 24px; background: var(--white); color: var(--deep-ocean);
+  width: 44px; height: 44px; border-radius: 50%; font-size: 1.4rem;
+}
+
+/* ---------- Contact ---------- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.contact-box { background: var(--white); border-radius: var(--radius-md); padding: 28px; box-shadow: var(--shadow-soft); margin-bottom: 20px; }
+.faq-item { padding: 16px 0; border-bottom: 1px solid var(--light-aqua); }
+.faq-item h4 { margin-bottom: 6px; color: var(--deep-ocean); }
+.faq-item p { color: var(--muted); }
+.contact-line { display: flex; align-items: center; gap: 10px; }
+.contact-line .av-icon { width: 18px; height: 18px; color: var(--ocean-blue); flex-shrink: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--deep-ocean); color: var(--text-inverse); padding: 60px 0 0; margin-top: 60px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+.footer-brand { color: var(--text-inverse); margin-bottom: 12px; }
+.footer-brand .brand-name { background: none; color: var(--text-inverse); -webkit-text-fill-color: var(--text-inverse); }
+.footer-brand .brand-icon { background: linear-gradient(140deg, var(--aqua), var(--ocean-blue)); }
+.footer-col h4 { margin-bottom: 14px; }
+.footer-col a, .footer-col p { display: block; color: #cfe8ee; margin-bottom: 8px; }
+.footer-bottom { text-align: center; padding: 24px; margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.15); color: #cfe8ee; font-size: 0.9rem; }
+
+/* ---------- Expandable cards (click-to-expand) ---------- */
+.expandable-card { cursor: pointer; position: relative; }
+.expandable-card .card-img { position: relative; }
+.expandable-card .card-img::after {
+  content: ""; position: absolute; inset-inline-end: 12px; top: 12px;
+  width: 34px; height: 34px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.92);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062B3A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 3H3v5'/><path d='M21 8V3h-5'/><path d='M3 16v5h5'/><path d='M16 21h5v-5'/></svg>");
+  background-repeat: no-repeat; background-position: center; background-size: 15px 15px;
+  box-shadow: 0 4px 12px rgba(6, 43, 58, 0.18); opacity: 0; transform: scale(0.8);
+  transition: opacity var(--transition), transform var(--transition);
+}
+.expandable-card:hover .card-img::after, .expandable-card:focus-visible .card-img::after { opacity: 1; transform: scale(1); }
+.expandable-card:focus-visible { outline: 3px solid var(--aqua); outline-offset: 4px; }
+
+.card-modal-overlay {
+  position: fixed; inset: 0; z-index: 1000; display: none;
+  align-items: center; justify-content: center; padding: 24px;
+  background: rgba(5, 30, 40, 0.72); backdrop-filter: blur(6px);
+  animation: fadeIn 0.25s ease;
+}
+.card-modal-overlay.open { display: flex; }
+.card-modal {
+  background: var(--white); border-radius: 28px; overflow: hidden;
+  max-width: 780px; width: 100%; max-height: 88vh; overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  animation: modalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+.card-modal-media { height: 320px; position: relative; overflow: hidden; background: var(--soft-bg); }
+.card-modal-media img { width: 100%; height: 100%; object-fit: cover; }
+.card-modal-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(7,59,76,0) 55%, rgba(7,59,76,0.55) 100%);
+}
+.card-modal-close {
+  position: absolute; top: 18px; inset-inline-end: 18px; z-index: 2;
+  width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.95);
+  color: var(--deep-ocean); font-size: 1.1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  transition: transform var(--transition), background var(--transition);
+}
+.card-modal-close:hover { transform: rotate(90deg); background: var(--accent); }
+.card-modal-body { padding: 32px 36px 40px; }
+.card-modal-eyebrow {
+  display: inline-block; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.4px;
+  color: var(--ocean-blue); background: var(--light-aqua); padding: 5px 14px;
+  border-radius: 999px; margin-bottom: 12px;
+}
+.card-modal-body h3 { font-size: 1.7rem; font-weight: 800; color: var(--deep-ocean); margin-bottom: 14px; }
+.card-modal-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.card-modal-body p { color: #45646f; font-size: 1.05rem; line-height: 1.85; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .card-modal-media { height: 220px; }
+  .card-modal-body { padding: 24px 22px 30px; }
+  .card-modal-body h3 { font-size: 1.35rem; }
+}
+
+/* ---------- Feature cards (About page) ---------- */
+.feature-card {
+  background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-soft); transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer; position: relative;
+}
+.feature-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+.feature-card-img { height: 150px; position: relative; overflow: hidden; }
+.feature-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.feature-card:hover .feature-card-img img { transform: scale(1.1); }
+.feature-card-img::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(7,59,76,0.15), rgba(7,59,76,0.55));
+}
+.feature-card-icon {
+  position: absolute; bottom: -24px; inset-inline-start: 20px; z-index: 2;
+  width: 54px; height: 54px; border-radius: 16px; background: var(--white);
+  display: flex; align-items: center; justify-content: center; color: var(--ocean-blue);
+  box-shadow: 0 10px 24px rgba(6, 43, 58, 0.2);
+}
+.feature-card-icon .av-icon { width: 24px; height: 24px; }
+.feature-card-body { padding: 40px 22px 26px; }
+.feature-card-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--deep-ocean); }
+.feature-card-body p { color: var(--muted); font-size: 0.92rem; }
+.feature-card-more {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+  font-size: 0.85rem; font-weight: 700; color: var(--ocean-blue);
+}
+.feature-card-more::after { content: "←"; transition: transform var(--transition); }
+html[dir="ltr"] .feature-card-more::after { content: "→"; }
+.feature-card:hover .feature-card-more::after { transform: translateX(-4px); }
+html[dir="ltr"] .feature-card:hover .feature-card-more::after { transform: translateX(4px); }
+
+/* ---------- Validation toast (center of viewport) ---------- */
+.form-toast-overlay {
+  position: fixed; inset: 0; z-index: 1100; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(5, 30, 40, 0.45); backdrop-filter: blur(3px);
+}
+.form-toast-overlay.show { display: flex; animation: fadeIn 0.2s ease; }
+.form-toast {
+  background: var(--white); border-radius: var(--radius-lg); max-width: 420px; width: 100%;
+  padding: 32px 28px 26px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  border-top: 5px solid #d62828; animation: modalPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.form-toast-icon {
+  width: 56px; height: 56px; border-radius: 50%; background: #fdecec; color: #d62828;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+}
+.form-toast-icon .av-icon { width: 26px; height: 26px; }
+.form-toast h4 { font-size: 1.15rem; color: var(--deep-ocean); margin-bottom: 8px; }
+.form-toast p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+.form-toast button { padding: 11px 30px; }
+.form-group input.input-error, .form-group select.input-error {
+  border-color: #d62828; background: #fff6f6;
+  animation: shake 0.35s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  100% { transform: translateY(-800px) scale(1.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-block { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Compact desktop/tablet (768px-1199px): tighten spacing,
+   keep a full horizontal nav -- NOT a sidebar (spec sec. 2, 3.2, 25).
+   1366px and 1440px laptops must render the desktop nav, never this
+   compact mode or the mobile sidebar. ---------- */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .navbar-inner { padding: 14px 18px; gap: 12px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 9px 11px; font-size: 0.88rem; }
+  .navbar-actions { gap: 8px; }
+  .navbar-actions .btn-accent { padding: 9px 16px; font-size: 0.85rem; }
+  .lang-switch, .theme-toggle { padding: 8px 12px; font-size: 0.78rem; }
+  .brand { font-size: 1.15rem; gap: 8px; }
+  .brand-icon { width: 34px; height: 34px; }
+}
+
+/* ---------- Bridging tier (1200px-1439px): full-width laptop windows
+   that are still narrower than .navbar-inner's 1320px content width.
+   Without this, 7 nav links + brand + actions could wrap onto a second
+   line inside a fixed-height bar and spill the logo/CTA/lang/theme
+   controls down toward the hero edge. Slightly tighter spacing here
+   keeps everything on one row without dropping into tablet/mobile
+   styling. ---------- */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .navbar-inner { padding: 15px 22px; gap: 14px; }
+  .nav-links { gap: 2px; }
+  .nav-links a { padding: 9px 13px; font-size: 0.9rem; }
+  .navbar-actions { gap: 10px; }
+  .navbar-actions .btn-accent { padding: 10px 20px; font-size: 0.88rem; }
+  .lang-switch, .theme-toggle { padding: 8px 14px; font-size: 0.8rem; }
+  .brand { font-size: 1.25rem; gap: 9px; }
+}
+
+/* ---------- Mobile off-canvas sidebar (below 768px only, spec sec.
+   3.3/25): the old 1500px breakpoint incorrectly turned common
+   1366px/1440px laptop screens into a mobile sidebar experience. ---------- */
+@media (max-width: 767px) {
+  /* Modern dark ocean gradient -- also fixes the "empty sidebar" bug:
+     since this background is always dark, links stay a fixed light
+     color below (not the hero-only white-text rule, which is now
+     scoped to >=768px and never reaches this panel), so text is never
+     white-on-white regardless of scroll position or which page is open. */
+  /* The sidebar lives inside the fixed navbar, so the navbar itself must
+     sit above the backdrop. Otherwise the backdrop (with backdrop-filter)
+     is painted over the sidebar and makes the entire menu look blurred. */
+  .navbar { z-index: 600; }
+
+  .nav-links {
+    position: fixed; top: 0; height: 100vh; width: min(350px, 88vw);
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(90% 55% at 15% 8%, rgba(54, 214, 229, 0.28), transparent 62%),
+      radial-gradient(75% 65% at 100% 100%, rgba(0, 119, 182, 0.30), transparent 68%),
+      linear-gradient(155deg, #062b3a 0%, var(--deep-ocean) 38%, var(--deep-ocean-2) 72%, #0077b6 100%);
+    padding: 0; gap: 0;
+    border-inline: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 24px 70px rgba(3, 20, 27, 0.55);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 700; overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Subtle glass highlight keeps the gradient modern without introducing
+     another layer above the menu content. */
+  .nav-links::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,0.07), transparent 22%, rgba(0,0,0,0.08) 100%);
+  }
+  html[dir="rtl"] .nav-links { right: 0; transform: translateX(105%); }
+  html[dir="ltr"] .nav-links { left: 0; transform: translateX(-105%); }
+  html[dir="rtl"] .nav-links.open, html[dir="ltr"] .nav-links.open { transform: translateX(0); }
+
+  /* Pinned header: logo + brand name + close button.
+     IMPORTANT: the brand/header is its own full-width row; the link list
+     starts only after this block and can never sit beside the brand. */
+  .nav-links-head {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    flex: 0 0 auto; width: 100%; box-sizing: border-box;
+    min-height: 86px; padding: 18px 56px 18px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.08);
+  }
+  .nav-links-brand {
+    display: flex; align-items: center; justify-content: center;
+    gap: 11px; min-width: 0;
+  }
+  .nav-links-brand .brand-icon--sm { flex: 0 0 auto; }
+  .nav-links-title { font-weight: 800; font-size: 1.15rem; color: var(--text-inverse); letter-spacing: -0.2px; }
+  .nav-close {
+    position: absolute; inset-inline-end: 18px; top: 50%; transform: translateY(-50%);
+    width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid rgba(255, 255, 255, 0.28); color: var(--text-inverse); font-size: 1rem;
+    display: flex; align-items: center; justify-content: center; transition: var(--transition);
+  }
+  .nav-close:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-50%) scale(1.04); }
+  .nav-links-scroll {
+    width: 100%; box-sizing: border-box;
+  }
+
+  /* The header stays pinned at the very top. Everything below it is the
+     natural scrolling area of the sidebar. The booking button is a
+     separate pinned layer at the bottom of this fixed sidebar, so links
+     can continue scrolling underneath it without moving the button. */
+  .nav-links-scroll {
+    position: relative; z-index: 1;
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    padding: 20px 18px 124px;
+    display: flex; flex-direction: column;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.28) transparent;
+  }
+  .nav-links-scroll::-webkit-scrollbar { width: 5px; }
+  .nav-links-scroll::-webkit-scrollbar-track { background: transparent; }
+  .nav-links-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.28); border-radius: 999px;
+  }
+  .nav-links-main { display: flex; flex-direction: column; gap: 3px; }
+
+  .nav-links-secondary {
+    display: flex; flex-direction: column; gap: 3px;
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .nav-links-secondary-label {
+    display: block; padding: 0 4px 8px; font-size: 0.72rem; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Extra inline-start padding keeps link text a clear, even distance
+     from the panel's outer edge and from the accent bar, instead of
+     text reading as if it were pinned against the edge. */
+  .nav-links a {
+    display: flex; align-items: center; min-height: 48px;
+    padding-block: 12px; padding-inline: 18px;
+    border-radius: 13px; font-size: 1rem; text-align: start;
+    color: var(--text-inverse); border-inline-start: 3px solid transparent;
+    margin-inline: 2px;
+  }
+  .nav-links a::after { display: none; }
+  .nav-links a:hover, .nav-links a:focus-visible {
+    background: rgba(255, 255, 255, 0.12); color: var(--text-inverse);
+    border-inline-start-color: var(--aqua);
+  }
+  .nav-links a.active {
+    background: rgba(255, 255, 255, 0.16); color: var(--text-inverse); font-weight: 800;
+    border-inline-start-color: var(--light-aqua);
+  }
+
+  /* Fixed bottom CTA: pinned to the bottom of the sidebar/viewport.
+     The scrolling links have extra bottom padding, so their last items
+     can pass naturally beneath the button without being clipped. */
+  .nav-links-cta {
+    position: absolute; z-index: 10;
+    inset-inline: 18px; bottom: 18px;
+    width: auto; margin: 0; min-height: 52px; box-sizing: border-box;
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.05rem; font-weight: 800; text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.30);
+    border: 1px solid rgba(255,255,255,0.22);
+    background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+    color: #fff;
+    transform: translateZ(0);
+  }
+  .nav-links-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 38px rgba(0, 0, 0, 0.34);
+  }
+
+  .hamburger { display: flex; }
+  .navbar-actions .btn-accent { display: none; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* Mobile-only backdrop: it stays below the navbar/sidebar so its blur
+   affects only the page behind the menu, never the menu itself. */
+@media (max-width: 767px) {
+  .nav-backdrop { z-index: 500; }
+  .nav-backdrop.open { cursor: pointer; }
+}
+
+body.nav-open { overflow: hidden; }
+
+@media (max-width: 600px) {
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: 1fr; }
+  section { padding: 56px 0; }
+  .booking-wrap, .success-wrap { padding: 26px; }
+}
+
+/* ---------- Plan Your Visit ---------- */
+.plan-card {
+  background: var(--white); border-radius: var(--radius-lg); padding: 32px 20px; text-align: center;
+  box-shadow: var(--shadow-soft); transition: transform var(--transition), box-shadow var(--transition);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.plan-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.plan-card-icon {
+  width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(140deg, var(--aqua), var(--ocean-blue)); color: var(--text-inverse);
+}
+.plan-card-icon .av-icon { width: 26px; height: 26px; }
+.plan-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--deep-ocean); }
+
+/* ---------- Live Park Status ---------- */
+.live-status-card {
+  background: linear-gradient(135deg, var(--deep-ocean), var(--deep-ocean-2));
+  color: var(--text-inverse); border-radius: var(--radius-lg); padding: 36px 40px; box-shadow: var(--shadow-soft);
+}
+.live-status-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 6px; }
+.live-status-head h2 { font-size: 1.4rem; font-weight: 800; }
+.live-status-badge {
+  display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.5); color: #6EE7B7; padding: 6px 16px; border-radius: 999px;
+  font-weight: 700; font-size: 0.85rem;
+}
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25); }
+.live-status-hours { opacity: 0.8; margin-bottom: 20px; }
+.live-status-list { display: grid; gap: 10px; margin-bottom: 18px; }
+.live-status-list li {
+  display: flex; justify-content: space-between; padding: 12px 16px; background: rgba(255,255,255,0.06);
+  border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.08);
+}
+.live-status-value { color: #6EE7B7; font-weight: 700; }
+.live-status-note { font-size: 0.82rem; opacity: 0.6; }
+
+/* ---------- Footer demo note ---------- */
+.footer-demo-note { margin-top: 8px; opacity: 0.65; font-size: 0.8rem; }
+
+/* ---------- Demo / project notices ---------- */
+.demo-note {
+  display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #92620a; font-size: 0.85rem;
+}
+
+/* ---------- Did You Know callout ---------- */
+.did-you-know {
+  max-width: 760px; margin: 0 auto; background: var(--white); border-radius: var(--radius-lg);
+  padding: 28px 32px; box-shadow: var(--shadow-soft); display: flex; gap: 18px; align-items: flex-start;
+}
+.did-you-know-icon {
+  flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: var(--light-aqua);
+  color: var(--ocean-blue); display: flex; align-items: center; justify-content: center;
+}
+.did-you-know h3 { color: var(--deep-ocean); margin-bottom: 6px; }
+.did-you-know p { color: var(--muted); }
+
+/* ---------- Adventure level meter ---------- */
+.level-meter { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+.level-meter-track { display: inline-flex; gap: 3px; }
+.level-meter-bar { width: 6px; height: 12px; border-radius: 2px; background: var(--light-aqua); }
+.level-meter-bar.filled { background: var(--ocean-blue); }
+.level-meter.level-high .level-meter-bar.filled { background: var(--coral); }
+
+/* ---------- Error pages (404 / 500) ---------- */
+.error-page {
+  min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 60px 24px;
+}
+.error-page-box { max-width: 480px; }
+.error-page-code {
+  font-size: 5rem; font-weight: 800; line-height: 1;
+  background: linear-gradient(90deg, var(--deep-ocean), var(--ocean-blue));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.error-page-box h1 { margin: 12px 0 10px; color: var(--deep-ocean); font-size: 1.6rem; }
+.error-page-box p { color: var(--muted); margin-bottom: 26px; }
+
+/* ---------- Booking progress steps ---------- */
+.booking-steps { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+.booking-step {
+  display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+  background: var(--soft-bg); color: var(--muted); font-size: 0.85rem; font-weight: 700;
+  border: 1.5px solid var(--light-aqua);
+}
+.booking-step-num {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--light-aqua); color: var(--deep-ocean);
+  display: flex; align-items: center; justify-content: center; font-size: 0.75rem;
+}
+
+/* ---------- Admin toolbar (search + filters) ---------- */
+.admin-toolbar { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.admin-search-wrap { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
+.admin-search-wrap input {
+  width: 100%; padding: 11px 16px; border-radius: var(--radius-pill); border: 1.5px solid var(--light-aqua);
+  font-family: inherit; background: var(--white);
+}
+.admin-search-wrap input:focus { outline: none; border-color: var(--ocean-blue); }
+.admin-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.admin-filter-btn {
+  background: var(--white); border: 1.5px solid var(--light-aqua); color: var(--ocean-blue);
+  padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; transition: var(--transition);
+}
+.admin-filter-btn.active, .admin-filter-btn:hover { background: var(--ocean-blue); color: var(--text-inverse); border-color: var(--ocean-blue); }
+.admin-export-btn { white-space: nowrap; }
+
+/* ---------- Admin responsive card rows (mobile) ---------- */
+@media (max-width: 700px) {
+  .admin-table thead { display: none; }
+  .admin-table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; width: 100%; }
+  .admin-table { min-width: 0; }
+  .admin-table tr { background: var(--white); border-radius: var(--radius-md); margin-bottom: 14px; padding: 6px 4px; box-shadow: var(--shadow-soft); }
+  .admin-table td {
+    display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px;
+    border-bottom: 1px dashed var(--soft-bg); text-align: end;
+  }
+  .admin-table td::before { content: attr(data-label); font-weight: 700; color: var(--deep-ocean); text-align: start; }
+  .admin-table td:last-child { border-bottom: none; }
+  .admin-toolbar { flex-direction: column; align-items: stretch; }
+  .admin-search-wrap { max-width: none; }
+}
+
+/* ---------- Print styles for digital ticket ---------- */
+@media print {
+  .navbar, .site-footer, .flash-box, .no-print { display: none !important; }
+  body { padding-top: 0 !important; background: var(--white) !important; }
+  .success-wrap { box-shadow: none !important; margin: 0 auto !important; }
+}
+
+/* =========================================================
+   Weekly announcement banner (spec 10.3)
+   ========================================================= */
+.weekly-banner {
+  background: linear-gradient(120deg, var(--deep-ocean), var(--ocean-blue));
+  color: var(--text-inverse); position: relative;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4);
+  padding: 14px 56px 14px 20px;
+}
+html[dir="rtl"] .weekly-banner { padding: 14px 20px 14px 56px; }
+.weekly-banner-item { display: flex; align-items: center; gap: 12px; flex: 1 1 320px; }
+.weekly-banner-icon { flex-shrink: 0; width: 34px; height: 34px; border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; }
+.weekly-banner-icon .av-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.weekly-banner-body { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; line-height: 1.4; }
+.weekly-banner-body span { opacity: 0.9; font-size: 0.82rem; }
+.weekly-banner-link {
+  color: var(--text-inverse); text-decoration: underline; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+}
+.weekly-banner-close {
+  position: absolute; top: 10px; inset-inline-end: 16px; background: transparent; border: none;
+  color: var(--text-inverse); font-size: 1.1rem; cursor: pointer; opacity: 0.85; line-height: 1;
+}
+.weekly-banner-close:hover { opacity: 1; }
+.weekly-banner.is-closed { display: none; }
+/* On has-hero pages body padding-top is reset to 0 for the hero's own
+   offset, but the weekly banner sits outside the hero and would then
+   render underneath the fixed navbar -- give it its own clearance. */
+body.has-hero .weekly-banner { margin-top: var(--navbar-h); }
+
+/* =========================================================
+   Events calendar (spec 10.2)
+   ========================================================= */
+.calendar-card {
+  background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+  padding: var(--space-6); overflow: hidden;
+}
+.calendar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4); }
+.calendar-month-label { font-size: 1.2rem; color: var(--deep-ocean); }
+.calendar-nav-btn {
+  width: 38px; height: 38px; border-radius: var(--radius-pill); background: var(--soft-bg);
+  color: var(--deep-ocean); display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; text-decoration: none; transition: background var(--transition-fast);
+}
+.calendar-nav-btn:hover { background: var(--light-aqua); }
+.calendar-weekdays {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px;
+  font-weight: 700; color: var(--muted); font-size: 0.85rem; text-align: center;
+}
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.calendar-cell {
+  min-height: 86px; border-radius: var(--radius-sm); background: var(--soft-bg);
+  padding: 6px; display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+}
+.calendar-cell--empty { background: transparent; }
+.calendar-cell--today { background: var(--light-aqua); box-shadow: inset 0 0 0 2px var(--aqua); }
+.calendar-cell-num { font-weight: 700; font-size: 0.85rem; color: var(--deep-ocean); }
+.calendar-event {
+  display: flex; align-items: center; gap: 4px; background: var(--white); border: none;
+  border-radius: var(--radius-sm); padding: 3px 6px; cursor: pointer; text-align: start;
+  font-size: 0.7rem; color: var(--ink); box-shadow: var(--shadow-soft); width: 100%;
+}
+.calendar-event-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); flex-shrink: 0; }
+.calendar-event-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 700px) {
+  .calendar-weekdays span:nth-child(n) { font-size: 0.7rem; }
+  .calendar-cell { min-height: 60px; }
+  .calendar-event-label { display: none; }
+  .calendar-event { justify-content: center; }
+}
+
+/* ---------- Notice box (adoption disclaimer, etc.) ---------- */
+.notice-box {
+  background: rgba(37, 99, 235, 0.07); border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: var(--radius-md); padding: 14px 18px; font-size: 0.88rem; color: var(--deep-ocean);
+}
+
+/* ---------- Ratings (spec 11) ---------- */
+.ratings-section { max-width: 900px; margin: 0 auto; }
+.rating-form-card {
+  background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+  padding: 28px 32px; margin-bottom: 32px;
+}
+.star-rating-input { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; margin-bottom: 22px; }
+.star-rating-input input { position: absolute; opacity: 0; width: 0; height: 0; }
+.star-rating-input label {
+  font-size: 1.8rem; color: var(--border); cursor: pointer; margin: 0; transition: color 0.15s;
+}
+.star-rating-input input:checked ~ label,
+.star-rating-input label:hover,
+.star-rating-input label:hover ~ label { color: var(--warning, #f59e0b); }
+.rating-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.rating-card {
+  background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+  padding: 22px 24px;
+}
+.rating-card .rating-stars { color: var(--warning, #f59e0b); letter-spacing: 2px; margin-bottom: 8px; }
+.rating-card .rating-name { font-weight: 700; color: var(--deep-ocean); margin-top: 10px; }
+.rating-card .rating-comment { color: var(--muted); }
+@media (max-width: 900px) { .rating-cards-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Symbolic adoption (spec 9) ---------- */
+.adopt-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.adopt-card {
+  background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.adopt-card .card-img { height: 180px; }
+.adopt-card .adopt-card-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+.adopt-card .adopt-card-price { font-weight: 700; color: var(--ocean-blue); font-size: 1.1rem; }
+.adopt-card .adopt-card-desc { color: var(--muted); font-size: 0.9rem; flex-grow: 1; }
+.adopt-card .btn { margin-top: 8px; }
+@media (max-width: 900px) { .adopt-cards-grid { grid-template-columns: 1fr; } }
+
+/* ========================================================================
+   FINAL SIDEBAR LAYOUT OVERRIDE
+   The sidebar is intentionally a three-zone layout:
+   1) fixed brand header, 2) independently scrollable links, 3) pinned CTA.
+   The link list MUST start below the brand row (never beside it).
+   ======================================================================== */
+@media (max-width: 767px) {
+  .nav-links {
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    align-items: stretch;
+    justify-items: stretch;
+    height: 100dvh;
+    min-height: 100vh;
+    overflow: hidden !important;
+    padding: 0 !important;
+  }
+
+  .nav-links-head {
+    grid-row: 1;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 86px;
+    box-sizing: border-box;
+  }
+
+  /* This is the ONLY scrolling region. It occupies a full row beneath
+     the brand header, so links can never appear beside the logo/name. */
+  .nav-links-scroll {
+    grid-row: 2;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 0 !important;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 22px 18px 116px !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .nav-links-main,
+  .nav-links-secondary {
+    display: flex !important;
+    width: 100%;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+  }
+
+  .nav-links-secondary {
+    margin-top: 22px !important;
+    padding-top: 18px !important;
+  }
+
+  /* Explicitly restore link visibility and sizing. */
+  .nav-links-scroll a,
+  .nav-links-main a,
+  .nav-links-secondary a {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 50px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 auto;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative;
+    z-index: 2;
+  }
+
+  .nav-links-secondary-label {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* CTA is a pinned overlay at the bottom. The scroll area's extra
+     padding lets the final link travel naturally into this zone. */
+  .nav-links-cta {
+    grid-row: 3;
+    position: absolute !important;
+    inset-inline: 18px !important;
+    bottom: 18px !important;
+    width: auto !important;
+    z-index: 20 !important;
+    margin: 0 !important;
+    min-height: 54px;
+    box-sizing: border-box;
+  }
+
+  .nav-links::before {
+    z-index: 0;
+  }
+
+  .nav-links-head,
+  .nav-links-scroll,
+  .nav-links-cta {
+    position: relative;
+  }
+
+  .nav-links-cta {
+    position: absolute !important;
+  }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="admin_events_title">Events - AquaVista Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/jpeg">
+</head>
+<body class="admin-body">
+
+<header class="admin-topbar">
+  <div class="container">
+    <div class="brand">
+      <span class="brand-icon">
+        <svg class="brand-drop" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 6c0 0 12 22 12 22h-6.5L20 17.5 14.5 28H8C8 28 20 6 20 6Z" fill="#fff"/>
+          <path d="M11 23c4-3.5 14-3.5 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="brand-name">AquaVista Admin</span>
+    </div>
+    <nav class="admin-page-nav">
+      <a href="{{ url_for('admin_dashboard') }}" data-i18n="admin_nav_dashboard">لوحة التحكم</a>
+      <a href="{{ url_for('admin_tickets') }}" data-i18n="admin_tickets">إدارة التذاكر</a>
+      <a href="{{ url_for('admin_attractions') }}" data-i18n="admin_attractions">إدارة الألعاب</a>
+      <a href="{{ url_for('admin_events') }}" class="active" data-i18n="admin_events">إدارة الفعاليات</a>
+      <a href="{{ url_for('admin_ratings') }}" data-i18n="admin_ratings">إدارة التقييمات</a>
+      <a href="{{ url_for('admin_animals') }}" data-i18n="admin_animals">إدارة الحيوانات</a>
+      <a href="{{ url_for('admin_adoptions') }}" data-i18n="admin_adoptions">طلبات التبني</a>
+      <a href="{{ url_for('admin_reports') }}" data-i18n="admin_reports">التقارير</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="lang-switch" id="langSwitch" type="button">EN / عربي</button>
+      <a href="{{ url_for('admin_logout') }}" class="admin-logout-btn" data-i18n="admin_logout">تسجيل الخروج</a>
+    </div>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for message in messages %}
+        <p class="flash-message">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% set is_edit = event is not none %}
+
+<main class="admin-main">
+  <div class="container">
+    <div class="admin-page-head">
+      <h1>{% if is_edit %}<span data-i18n="admin_event_edit_title">تعديل فعالية</span>{% else %}<span data-i18n="admin_event_add">إضافة فعالية</span>{% endif %}</h1>
+      <a href="{{ url_for('admin_events') }}" class="btn btn-outline-dark" data-i18n="admin_back_to_list">العودة إلى القائمة</a>
+    </div>
+
+    <form method="POST" class="admin-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="title_en" data-i18n="admin_event_title_en">العنوان بالإنجليزية</label>
+          <input type="text" id="title_en" name="title_en"
+                 value="{{ (form.title_en if form else (event.title_en if is_edit else '')) }}">
+        </div>
+        <div class="form-group">
+          <label for="title_ar" data-i18n="admin_event_title_ar">العنوان بالعربية</label>
+          <input type="text" id="title_ar" name="title_ar"
+                 value="{{ (form.title_ar if form else (event.title_ar if is_edit else '')) }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description_en" data-i18n="admin_ticket_desc_en">الوصف بالإنجليزية</label>
+        <textarea id="description_en" name="description_en" rows="2">{{ (form.description_en if form else (event.description_en if is_edit else '')) }}</textarea>
+      </div>
+      <div class="form-group">
+        <label for="description_ar" data-i18n="admin_ticket_desc_ar">الوصف بالعربية</label>
+        <textarea id="description_ar" name="description_ar" rows="2">{{ (form.description_ar if form else (event.description_ar if is_edit else '')) }}</textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="start_at" data-i18n="admin_event_start">تاريخ ووقت البداية</label>
+          <input type="datetime-local" id="start_at" name="start_at"
+                 value="{{ (form.start_at if form else (fmt_dt(event.start_at) if is_edit and fmt_dt else '')) }}">
+        </div>
+        <div class="form-group">
+          <label for="end_at" data-i18n="admin_event_end">تاريخ ووقت النهاية</label>
+          <input type="datetime-local" id="end_at" name="end_at"
+                 value="{{ (form.end_at if form else (fmt_dt(event.end_at) if is_edit and fmt_dt else '')) }}">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="location" data-i18n="admin_event_location">المكان</label>
+          <input type="text" id="location" name="location"
+                 value="{{ (form.location if form else (event.location if is_edit and event.location else '')) }}">
+        </div>
+        <div class="form-group">
+          <label for="image_path" data-i18n="admin_attraction_image">مسار الصورة (داخل static/)</label>
+          <input type="text" id="image_path" name="image_path" placeholder="images/attractions/family-wave.jpg"
+                 value="{{ (form.image_path if form else (event.image_path if is_edit and event.image_path else '')) }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="admin_event_tickets">متاحة مع التذاكر التالية</label>
+        <div class="admin-checkbox-group">
+          {% for t in tickets %}
+          <label><input type="checkbox" name="ticket_ids" value="{{ t.id }}" {% if t.id in selected_ticket_ids %}checked{% endif %}> {{ t.name_en }} — {{ t.name_ar }}</label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-accent btn-block" data-i18n="admin_save">حفظ</button>
+    </form>
+  </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

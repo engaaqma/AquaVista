@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block body_class %}has-hero{% endblock %}
+{% block content %}
+
+{% if stage == 'success' %}
+<section class="section-hero">
+  <div class="section-hero-media"><img loading="lazy" src="{{ url_for('static', filename='images/marine/turtle.jpg') }}" alt=""></div>
+  <div class="section-hero-overlay"></div>
+  <div class="section-hero-content">
+    <h1 data-i18n="adopt_success_title">شكرًا لك 💙</h1>
+    <p data-i18n="adopt_success_sub">تم استلام طلب التبني الرمزي بنجاح</p>
+  </div>
+</section>
+
+<section class="container reveal" style="max-width:640px;">
+  <div class="card" style="padding:32px;">
+    <h2 style="margin-top:0;">{{ adoption.animal_name_en }} — {{ adoption.animal_name_ar }}</h2>
+    <p><strong data-i18n="adopt_cert_adopter">اسم المتبني:</strong> {{ adoption.adopter_name }}</p>
+    <p><strong data-i18n="adopt_cert_code">رمز التبني:</strong> {{ adoption.adoption_code }}</p>
+    <p><strong data-i18n="adopt_cert_date">التاريخ:</strong> {{ adoption.created_at.strftime('%Y-%m-%d') if adoption.created_at else '' }}</p>
+    <p><strong data-i18n="adopt_cert_price">السعر:</strong> ${{ "%.2f"|format(adoption.price|float) }}</p>
+    <p data-i18n="adopt_thank_you">شكرًا لمساهمتك في دعم رعاية الحياة البحرية والتوعية بها.</p>
+    <div class="notice-box" style="margin-top:20px;">
+      <p data-i18n="adopt_disclaimer">التبني رمزي ويهدف إلى دعم رعاية الحياة البحرية والتوعية بها، ولا يعني امتلاك الحيوان أو نقله.</p>
+    </div>
+    <a href="{{ url_for('marine_life') }}" class="btn btn-primary" style="margin-top:20px;" data-i18n="adopt_back_marine">العودة إلى الحياة البحرية</a>
+  </div>
+</section>
+
+{% else %}
+<section class="section-hero">
+  <div class="section-hero-media">
+    <img loading="lazy" src="{{ animal_image_url(animal.image_path) }}"
+         onerror="this.onerror=null;this.src='{{ animal_image_url(animal.fallback_path) }}';" alt="">
+  </div>
+  <div class="section-hero-overlay"></div>
+  <div class="section-hero-content">
+    <h1 data-i18n="adopt_form_title">تبنَّ صديقك البحري</h1>
+    <p>{{ animal.name_en }} — {{ animal.name_ar }}</p>
+  </div>
+</section>
+
+<section class="container reveal" style="max-width:640px;">
+  <div class="card" style="padding:32px;">
+    <div class="card-img" style="margin-bottom:20px;">
+      <img loading="lazy" src="{{ animal_image_url(animal.image_path) }}"
+           onerror="this.onerror=null;this.src='{{ animal_image_url(animal.fallback_path) }}';"
+           alt="{{ animal.name_en }}">
+    </div>
+    <p>{{ animal.short_description_ar }}</p>
+    <p><strong data-i18n="adopt_price_label">سعر التبني:</strong> ${{ "%.2f"|format(animal.adoption_price|float) }}</p>
+
+    <form method="POST" class="admin-form" novalidate>
+      <div class="form-group">
+        <label for="adopter_name" data-i18n="adopt_field_name">الاسم</label>
+        <input type="text" id="adopter_name" name="adopter_name" value="{{ form.adopter_name if form else '' }}">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email" data-i18n="adopt_field_email">البريد الإلكتروني</label>
+          <input type="email" id="email" name="email" value="{{ form.email if form else '' }}">
+        </div>
+        <div class="form-group">
+          <label for="phone" data-i18n="adopt_field_phone">الهاتف</label>
+          <input type="text" id="phone" name="phone" value="{{ form.phone if form else '' }}">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="adoption_level" data-i18n="adopt_field_level">مستوى التبني</label>
+        <select id="adoption_level" name="adoption_level">
+          <option value="basic" {% if form and form.adoption_level == 'basic' %}selected{% endif %}>Basic</option>
+          <option value="standard" {% if form and form.adoption_level == 'standard' %}selected{% endif %}>Standard</option>
+          <option value="premium" {% if form and form.adoption_level == 'premium' %}selected{% endif %}>Premium</option>
+        </select>
+      </div>
+      <div class="notice-box" style="margin-bottom:20px;">
+        <p data-i18n="adopt_disclaimer">التبني رمزي ويهدف إلى دعم رعاية الحياة البحرية والتوعية بها، ولا يعني امتلاك الحيوان أو نقله.</p>
+      </div>
+      <button type="submit" class="btn btn-accent btn-block" data-i18n="adopt_submit">تبنَّ الآن</button>
+    </form>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

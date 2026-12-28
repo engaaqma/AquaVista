@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.log
+data/
+backup*.sql
+static/images/**/*.jpg
+static/images/**/*.jpeg
+static/images/**/*.png
+static/images/**/*.webp
+static/images/**/*.avif

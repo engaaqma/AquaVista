@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="container">
+  <div class="success-wrap reveal">
+    <div class="success-icon"><svg class="av-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.5 2.5L16 9"/></svg></div>
+    <h1 data-i18n="success_title">تم الحجز بنجاح!</h1>
+    <p data-i18n="success_sub">شكرًا لك، بيانات حجزك كالتالي:</p>
+
+    <div class="ticket-card-digital">
+      <div class="ticket-card-digital-top">
+        <div class="ticket-card-digital-brand">
+          <span class="brand-icon brand-icon--sm">
+            <svg class="brand-drop" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <path d="M20 6c0 0 12 22 12 22h-6.5L20 17.5 14.5 28H8C8 28 20 6 20 6Z" fill="#fff"/>
+              <path d="M11 23c4-3.5 14-3.5 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+            </svg>
+          </span>
+          <span data-i18n="ticket_label">تذكرة رقمية</span>
+        </div>
+        <span class="ticket-confirmed-badge" data-i18n="ticket_confirmed_badge">تم التأكيد</span>
+      </div>
+
+      <div class="success-details">
+        <div class="row"><span data-i18n="label_booking_id">رقم الحجز:</span><strong>{{ booking.booking_code }}</strong></div>
+        <div class="row"><span data-i18n="label_name">الاسم الكامل</span><strong>{{ booking.full_name }}</strong></div>
+        <div class="row"><span data-i18n="label_visit_date">تاريخ الزيارة:</span><strong>{{ booking.visit_date }}</strong></div>
+        <div class="row"><span data-i18n="label_ticket">نوع التذكرة</span><strong>{{ booking.ticket_label }}</strong></div>
+        <div class="row"><span data-i18n="label_quantity">عدد التذاكر</span><strong>{{ booking.quantity }}</strong></div>
+        <div class="row"><span data-i18n="label_total">الإجمالي</span><strong>{{ booking.total_price }}</strong></div>
+      </div>
+
+      <div class="ticket-card-digital-code" aria-hidden="true">{{ booking.booking_code }}</div>
+    </div>
+
+    <p data-i18n="success_email_note">تم إرسال رسالة تأكيد إلى بريدك الإلكتروني.</p>
+
+    <div class="success-actions no-print">
+      <button type="button" class="btn btn-primary" id="printTicketBtn" data-i18n="print_ticket">طباعة / حفظ التذكرة</button>
+      <a href="{{ url_for('index') }}" class="btn btn-outline btn-outline-dark" data-i18n="success_back_home">العودة للرئيسية</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const printBtn = document.getElementById("printTicketBtn");
+  if (printBtn) printBtn.addEventListener("click", () => window.print());
+});
+</script>
+{% endblock %}

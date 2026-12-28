@@ -1,0 +1,117 @@
+/* admin.css -- admin login & dashboard, visually distinct from the public site */
+
+.admin-body { background: var(--deep-ocean); min-height: 100vh; padding-top: 0; }
+
+.admin-login-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(24, 183, 201, 0.25), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(8, 126, 164, 0.3), transparent 50%),
+    linear-gradient(160deg, var(--deep-ocean), var(--deep-ocean-2));
+}
+.admin-login-box {
+  background: var(--white); border-radius: var(--radius-lg); padding: 44px; width: 100%; max-width: 420px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35); text-align: center;
+}
+.admin-login-icon { margin: 0 auto 18px; }
+.admin-login-box h1 { margin-bottom: 8px; color: var(--deep-ocean); font-size: 1.5rem; }
+.admin-login-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 26px; }
+.admin-login-box .form-group { text-align: start; }
+
+.admin-topbar {
+  background: var(--deep-ocean); color: var(--white); padding: 18px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.admin-topbar .container { display: flex; justify-content: space-between; align-items: center; }
+.admin-topbar .brand { color: var(--white); }
+.admin-topbar .brand-name { background: none; -webkit-text-fill-color: var(--white); color: var(--white); }
+.admin-logout-btn {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: var(--white);
+  padding: 10px 20px; border-radius: var(--radius-pill); font-weight: 700; transition: background var(--transition);
+}
+.admin-logout-btn:hover { background: rgba(255,255,255,0.2); }
+
+.admin-main { background: var(--soft-bg); min-height: 100vh; padding: 40px 0 80px; }
+
+.admin-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin-bottom: 40px; }
+.admin-stat-card {
+  background: var(--white); border-radius: var(--radius-md); padding: 26px; box-shadow: var(--shadow-soft);
+  border-inline-start: 5px solid var(--aqua); transition: transform var(--transition), box-shadow var(--transition);
+}
+.admin-stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.admin-stat-card .num { font-size: 2.2rem; font-weight: 800; color: var(--ocean-blue); }
+.admin-stat-card .label { color: var(--muted); margin-top: 4px; }
+.admin-stat-card--revenue { border-inline-start-color: var(--accent); }
+.admin-stat-card--revenue .num { color: var(--coral-dark); }
+
+.admin-table-wrap {
+  background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-soft);
+  overflow-x: auto; padding: 10px;
+}
+.admin-table { width: 100%; border-collapse: collapse; min-width: 780px; }
+.admin-table th, .admin-table td { padding: 14px 16px; text-align: start; }
+.admin-table thead { background: var(--deep-ocean); color: var(--white); }
+.admin-table thead th:first-child { border-start-start-radius: 10px; }
+.admin-table thead th:last-child { border-start-end-radius: 10px; }
+.admin-table tbody tr { border-bottom: 1px solid var(--soft-bg); transition: background 0.2s ease; }
+.admin-table tbody tr:hover { background: var(--soft-bg); }
+.admin-empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+.admin-empty-sub { margin-top: 6px; font-size: 0.9rem; opacity: 0.8; }
+
+@media (max-width: 1100px) {
+  .admin-stats { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .admin-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .admin-stats { grid-template-columns: 1fr; }
+  .admin-topbar .container { flex-direction: column; gap: 12px; padding-top: 4px; padding-bottom: 4px; }
+}
+
+/* ---------- Added: admin page nav + tickets management (Phase 4) ---------- */
+.admin-page-nav { display: flex; gap: 22px; align-items: center; }
+.admin-page-nav a { color: rgba(255,255,255,0.75); font-weight: 600; }
+.admin-page-nav a:hover, .admin-page-nav a.active { color: var(--white); }
+
+.admin-page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 16px; flex-wrap: wrap; }
+
+.btn-sm { padding: 8px 18px; font-size: 0.85rem; }
+
+.admin-row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.admin-row-actions form { display: inline; }
+
+.admin-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.admin-badge--active { background: rgba(16, 185, 129, 0.15); color: #0f9d6e; }
+.admin-badge--inactive { background: rgba(239, 68, 68, 0.12); color: #d62828; }
+
+.admin-form { background: var(--white); border-radius: 16px; padding: 28px; box-shadow: var(--shadow-soft); max-width: 720px; }
+.admin-checkbox-group { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; }
+.admin-checkbox-group label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.admin-checkbox-group input[type="checkbox"] { width: 18px; height: 18px; }
+
+/* ---------- Dashboard charts (spec 12.2) ---------- */
+.admin-charts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-bottom: 40px; }
+.admin-chart-card {
+  background: var(--white); border-radius: 16px; padding: 20px; box-shadow: var(--shadow-soft);
+  height: 280px; position: relative;
+}
+@media (max-width: 900px) { .admin-charts-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Inline status-change select in tables ---------- */
+.admin-inline-status-form select {
+  padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 0.85rem;
+}
+
+/* ---------- Sortable table headers ---------- */
+[data-sortable-table] th[data-sort-key] { cursor: pointer; user-select: none; }
+[data-sortable-table] th[data-sort-key]:after { content: " \21C5"; opacity: 0.4; font-size: 0.8em; }
+
+/* ---------- Reports page ---------- */
+.admin-report-filters {
+  background: var(--white); border-radius: 16px; padding: 22px; box-shadow: var(--shadow-soft);
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 30px;
+}
+.admin-report-filters .form-group { margin-bottom: 0; min-width: 160px; }
+.admin-report-section { margin-bottom: 36px; }
+.admin-report-section h2 { margin-bottom: 14px; }

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="admin_reports_title">Reports - AquaVista Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/jpeg">
+</head>
+<body class="admin-body">
+
+<header class="admin-topbar">
+  <div class="container">
+    <div class="brand">
+      <span class="brand-icon">
+        <svg class="brand-drop" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 6c0 0 12 22 12 22h-6.5L20 17.5 14.5 28H8C8 28 20 6 20 6Z" fill="#fff"/>
+          <path d="M11 23c4-3.5 14-3.5 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="brand-name">AquaVista Admin</span>
+    </div>
+    <nav class="admin-page-nav">
+      <a href="{{ url_for('admin_dashboard') }}" data-i18n="admin_nav_dashboard">لوحة التحكم</a>
+      <a href="{{ url_for('admin_tickets') }}" data-i18n="admin_tickets">إدارة التذاكر</a>
+      <a href="{{ url_for('admin_attractions') }}" data-i18n="admin_attractions">إدارة الألعاب</a>
+      <a href="{{ url_for('admin_events') }}" data-i18n="admin_events">إدارة الفعاليات</a>
+      <a href="{{ url_for('admin_ratings') }}" data-i18n="admin_ratings">إدارة التقييمات</a>
+      <a href="{{ url_for('admin_animals') }}" data-i18n="admin_animals">إدارة الحيوانات</a>
+      <a href="{{ url_for('admin_adoptions') }}" data-i18n="admin_adoptions">طلبات التبني</a>
+      <a href="{{ url_for('admin_reports') }}" class="active" data-i18n="admin_reports">التقارير</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="lang-switch" id="langSwitch" type="button">EN / عربي</button>
+      <a href="{{ url_for('admin_logout') }}" class="admin-logout-btn" data-i18n="admin_logout">تسجيل الخروج</a>
+    </div>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div class="container">
+    <div class="admin-page-head">
+      <h1 data-i18n="admin_reports">التقارير</h1>
+      <a href="{{ url_for('admin_reports_export', **filters) }}" class="btn btn-primary" data-i18n="admin_export">تصدير CSV</a>
+    </div>
+
+    <form method="GET" class="admin-report-filters">
+      <div class="form-group">
+        <label for="start_date" data-i18n="report_start_date">من تاريخ</label>
+        <input type="date" id="start_date" name="start_date" value="{{ filters.start_date }}">
+      </div>
+      <div class="form-group">
+        <label for="end_date" data-i18n="report_end_date">إلى تاريخ</label>
+        <input type="date" id="end_date" name="end_date" value="{{ filters.end_date }}">
+      </div>
+      <div class="form-group">
+        <label for="ticket_id" data-i18n="report_ticket_type">نوع التذكرة</label>
+        <select id="ticket_id" name="ticket_id">
+          <option value="" data-i18n="admin_filter_all">الكل</option>
+          {% for t in tickets %}
+          <option value="{{ t.id }}" {% if filters.ticket_id == t.id|string %}selected{% endif %}>{{ t.name_en }} — {{ t.name_ar }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="event_id" data-i18n="report_event">الفعالية</label>
+        <select id="event_id" name="event_id">
+          <option value="" data-i18n="admin_filter_all">الكل</option>
+          {% for e in events %}
+          <option value="{{ e.id }}" {% if filters.event_id == e.id|string %}selected{% endif %}>{{ e.title_en }} — {{ e.title_ar }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="status" data-i18n="admin_ticket_col_status">الحالة</label>
+        <select id="status" name="status">
+          <option value="" data-i18n="admin_filter_all">الكل</option>
+          <option value="pending" {% if filters.status == 'pending' %}selected{% endif %} data-i18n="booking_status_pending">قيد الانتظار</option>
+          <option value="confirmed" {% if filters.status == 'confirmed' %}selected{% endif %} data-i18n="booking_status_confirmed">مؤكد</option>
+          <option value="completed" {% if filters.status == 'completed' %}selected{% endif %} data-i18n="booking_status_completed">مكتمل</option>
+          <option value="cancelled" {% if filters.status == 'cancelled' %}selected{% endif %} data-i18n="booking_status_cancelled">ملغى</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-accent" data-i18n="report_apply_filters">تطبيق</button>
+    </form>
+
+    <div class="admin-stats" style="grid-template-columns:repeat(3,1fr);">
+      <div class="admin-stat-card"><div class="num">{{ report.totals.total_bookings }}</div><div class="label" data-i18n="report_total_bookings">إجمالي الحجوزات</div></div>
+      <div class="admin-stat-card"><div class="num">{{ report.totals.total_visitors }}</div><div class="label" data-i18n="report_total_visitors">إجمالي الزوار</div></div>
+      <div class="admin-stat-card admin-stat-card--revenue"><div class="num">${{ "%.2f"|format(report.totals.total_revenue|float) }}</div><div class="label" data-i18n="report_total_revenue">الإيرادات المحجوزة</div></div>
+    </div>
+
+    <div class="admin-report-section">
+      <h2 data-i18n="report_by_ticket_title">تقرير أنواع التذاكر</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr>
+            <th data-i18n="admin_table_ticket">التذكرة</th>
+            <th data-i18n="admin_table_qty">الحجوزات</th>
+            <th data-i18n="report_total_visitors">الزوار</th>
+            <th data-i18n="admin_table_total">الإيرادات</th>
+          </tr></thead>
+          <tbody>
+            {% for r in report.by_ticket_type %}
+            <tr><td>{{ r.name_en }} — {{ r.name_ar }}</td><td>{{ r.bookings }}</td><td>{{ r.visitors }}</td><td>${{ "%.2f"|format(r.revenue|float) }}</td></tr>
+            {% else %}
+            <tr><td colspan="4" style="text-align:center;" data-i18n="admin_empty">لا توجد بيانات.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-report-section">
+      <h2 data-i18n="report_bookings_title">تقرير الحجوزات والزوار</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr>
+            <th data-i18n="admin_table_id">رقم الحجز</th>
+            <th data-i18n="admin_table_name">الاسم</th>
+            <th data-i18n="admin_table_ticket">التذكرة</th>
+            <th data-i18n="admin_table_qty">العدد</th>
+            <th data-i18n="admin_ticket_col_status">الحالة</th>
+            <th data-i18n="admin_table_total">الإجمالي</th>
+            <th data-i18n="admin_table_date">التاريخ</th>
+          </tr></thead>
+          <tbody>
+            {% for b in report.bookings %}
+            <tr>
+              <td>{{ b.booking_code }}</td><td>{{ b.full_name }}</td>
+              <td>{{ b.ticket_name_en }} — {{ b.ticket_name_ar }}</td><td>{{ b.quantity }}</td>
+              <td>{{ b.status }}</td><td>${{ "%.2f"|format(b.total_price|float) }}</td><td>{{ b.visit_date }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" style="text-align:center;" data-i18n="admin_empty">لا توجد بيانات.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-report-section">
+      <h2 data-i18n="report_events_title">تقرير الفعاليات</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr>
+            <th data-i18n="admin_event_col_title">العنوان</th>
+            <th data-i18n="admin_event_col_start">البداية</th>
+            <th data-i18n="admin_event_col_end">النهاية</th>
+            <th data-i18n="report_linked_tickets">التذاكر المرتبطة</th>
+          </tr></thead>
+          <tbody>
+            {% for e in report.events %}
+            <tr><td>{{ e.title_en }} — {{ e.title_ar }}</td><td>{{ e.start_at }}</td><td>{{ e.end_at }}</td><td>{{ e.linked_tickets }}</td></tr>
+            {% else %}
+            <tr><td colspan="4" style="text-align:center;" data-i18n="admin_empty">لا توجد بيانات.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-report-section">
+      <h2 data-i18n="report_adoptions_title">تقرير التبني</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr>
+            <th data-i18n="admin_adoption_col_code">الرمز</th>
+            <th data-i18n="admin_adoption_col_animal">الحيوان</th>
+            <th data-i18n="admin_adoption_col_adopter">المتبني</th>
+            <th data-i18n="admin_ticket_col_status">الحالة</th>
+            <th data-i18n="admin_ticket_col_price">السعر</th>
+          </tr></thead>
+          <tbody>
+            {% for a in report.adoptions %}
+            <tr><td>{{ a.adoption_code }}</td><td>{{ a.animal_name_en }} — {{ a.animal_name_ar }}</td><td>{{ a.adopter_name }}</td><td>{{ a.status }}</td><td>${{ "%.2f"|format(a.price|float) }}</td></tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align:center;" data-i18n="admin_empty">لا توجد بيانات.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-report-section">
+      <h2 data-i18n="report_ratings_title">تقرير التقييمات</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr>
+            <th data-i18n="admin_rating_col_name">الاسم</th>
+            <th data-i18n="admin_rating_col_stars">النجوم</th>
+            <th data-i18n="admin_rating_col_status">الحالة</th>
+          </tr></thead>
+          <tbody>
+            {% for r in report.ratings %}
+            <tr><td>{{ r.name }}</td><td>{{ "★" * r.rating }}{{ "☆" * (5 - r.rating) }}</td><td>{{ r.status }}</td></tr>
+            {% else %}
+            <tr><td colspan="3" style="text-align:center;" data-i18n="admin_empty">لا توجد بيانات.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

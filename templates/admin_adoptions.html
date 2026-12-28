@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="admin_adoptions_title">Adoptions - AquaVista Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/jpeg">
+</head>
+<body class="admin-body">
+
+<header class="admin-topbar">
+  <div class="container">
+    <div class="brand">
+      <span class="brand-icon">
+        <svg class="brand-drop" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 6c0 0 12 22 12 22h-6.5L20 17.5 14.5 28H8C8 28 20 6 20 6Z" fill="#fff"/>
+          <path d="M11 23c4-3.5 14-3.5 18 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+      </span>
+      <span class="brand-name">AquaVista Admin</span>
+    </div>
+    <nav class="admin-page-nav">
+      <a href="{{ url_for('admin_dashboard') }}" data-i18n="admin_nav_dashboard">لوحة التحكم</a>
+      <a href="{{ url_for('admin_tickets') }}" data-i18n="admin_tickets">إدارة التذاكر</a>
+      <a href="{{ url_for('admin_attractions') }}" data-i18n="admin_attractions">إدارة الألعاب</a>
+      <a href="{{ url_for('admin_events') }}" data-i18n="admin_events">إدارة الفعاليات</a>
+      <a href="{{ url_for('admin_ratings') }}" data-i18n="admin_ratings">إدارة التقييمات</a>
+      <a href="{{ url_for('admin_animals') }}" data-i18n="admin_animals">إدارة الحيوانات</a>
+      <a href="{{ url_for('admin_adoptions') }}" class="active" data-i18n="admin_adoptions">طلبات التبني</a>
+      <a href="{{ url_for('admin_reports') }}" data-i18n="admin_reports">التقارير</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="lang-switch" id="langSwitch" type="button">EN / عربي</button>
+      <a href="{{ url_for('admin_logout') }}" class="admin-logout-btn" data-i18n="admin_logout">تسجيل الخروج</a>
+    </div>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for message in messages %}
+        <p class="flash-message">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main class="admin-main">
+  <div class="container">
+    <div class="admin-page-head">
+      <h1 data-i18n="admin_adoptions">طلبات التبني</h1>
+    </div>
+
+    <div class="admin-filters" style="margin-bottom:20px;">
+      <a href="{{ url_for('admin_adoptions') }}" class="admin-filter-btn {% if not status_filter %}active{% endif %}" data-i18n="admin_filter_all">الكل</a>
+      <a href="{{ url_for('admin_adoptions', status='pending') }}" class="admin-filter-btn {% if status_filter == 'pending' %}active{% endif %}" data-i18n="adoption_status_pending">قيد الانتظار</a>
+      <a href="{{ url_for('admin_adoptions', status='approved') }}" class="admin-filter-btn {% if status_filter == 'approved' %}active{% endif %}" data-i18n="adoption_status_approved">مقبول</a>
+      <a href="{{ url_for('admin_adoptions', status='cancelled') }}" class="admin-filter-btn {% if status_filter == 'cancelled' %}active{% endif %}" data-i18n="adoption_status_cancelled">ملغى</a>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th data-i18n="admin_adoption_col_code">الرمز</th>
+            <th data-i18n="admin_adoption_col_animal">الحيوان</th>
+            <th data-i18n="admin_adoption_col_adopter">المتبني</th>
+            <th data-i18n="admin_adoption_col_contact">التواصل</th>
+            <th data-i18n="admin_ticket_col_price">السعر</th>
+            <th data-i18n="admin_ticket_col_status">الحالة</th>
+            <th data-i18n="admin_ticket_col_actions">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in adoptions %}
+          <tr>
+            <td data-label="Code">{{ a.adoption_code }}</td>
+            <td data-label="Animal">{{ a.animal_name_en }} — {{ a.animal_name_ar }}</td>
+            <td data-label="Adopter">{{ a.adopter_name }}</td>
+            <td data-label="Contact">{{ a.email }}<br>{{ a.phone }}</td>
+            <td data-label="Price">${{ "%.2f"|format(a.price|float) }}</td>
+            <td data-label="Status">
+              {% if a.status == 'approved' %}
+              <span class="admin-badge admin-badge--active" data-i18n="adoption_status_approved">مقبول</span>
+              {% elif a.status == 'cancelled' %}
+              <span class="admin-badge admin-badge--inactive" data-i18n="adoption_status_cancelled">ملغى</span>
+              {% else %}
+              <span class="admin-badge" data-i18n="adoption_status_pending">قيد الانتظار</span>
+              {% endif %}
+            </td>
+            <td data-label="Actions">
+              <div class="admin-row-actions">
+                {% if a.status != 'approved' %}
+                <form method="POST" action="{{ url_for('admin_adoption_status', adoption_id=a.id) }}">
+                  <input type="hidden" name="status" value="approved">
+                  <button type="submit" class="btn btn-primary btn-sm" data-i18n="admin_approve">قبول</button>
+                </form>
+                {% endif %}
+                {% if a.status != 'cancelled' %}
+                <form method="POST" action="{{ url_for('admin_adoption_status', adoption_id=a.id) }}">
+                  <input type="hidden" name="status" value="cancelled">
+                  <button type="submit" class="btn btn-outline-dark btn-sm" data-i18n="admin_cancel">إلغاء</button>
+                </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7" style="text-align:center;" data-i18n="admin_no_adoptions">لا توجد طلبات تبني بعد.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

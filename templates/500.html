@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="error-page">
+  <div class="error-page-box">
+    <div class="error-page-code">500</div>
+    <h1 data-i18n="error_500_title">حدث خطأ ما</h1>
+    <p data-i18n="error_500_text">الرجاء المحاولة مرة أخرى بعد قليل.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary" data-i18n="error_back_home">العودة إلى AquaVista</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaVista Booking Confirmation</title>
+</head>
+
+<body style="margin:0;padding:0;background:#f3f7fa;font-family:Arial,Tahoma,sans-serif;color:#16232d;">
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+         style="width:100%;background:#f3f7fa;padding:30px 12px;">
+    <tr>
+      <td align="center">
+
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
+               style="width:100%;max-width:600px;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #dce7ec;">
+
+          <!-- Header -->
+          <tr>
+            <td style="padding:24px;background:#0d3b52;color:#ffffff;text-align:center;">
+              <div style="font-size:24px;font-weight:700;">
+                AquaVista
+              </div>
+
+              <div style="margin-top:6px;font-size:14px;">
+                تذكرة حجز رقمية
+              </div>
+
+              <div style="margin-top:4px;font-size:12px;opacity:.9;">
+                DIGITAL BOOKING RECEIPT
+              </div>
+            </td>
+          </tr>
+
+          <!-- Status -->
+          <tr>
+            <td style="padding:20px 28px 8px;text-align:center;">
+              <div style="display:inline-block;padding:7px 14px;border-radius:20px;background:#e8f6ef;color:#18794e;font-size:13px;font-weight:700;">
+                تم تأكيد الحجز · BOOKING CONFIRMED
+              </div>
+            </td>
+          </tr>
+
+          <!-- Booking information -->
+          <tr>
+            <td style="padding:18px 28px;">
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+
+                <tr>
+                  <td style="padding:11px 0;border-bottom:1px solid #edf1f3;font-size:13px;color:#687780;">
+                    رقم الحجز
+                  </td>
+                  <td align="left" style="padding:11px 0;border-bottom:1px solid #edf1f3;font-weight:700;">
+                    {{ booking.booking_code }}
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding:11px 0;border-bottom:1px solid #edf1f3;font-size:13px;color:#687780;">
+                    الاسم الكامل
+                  </td>
+                  <td align="left" style="padding:11px 0;border-bottom:1px solid #edf1f3;font-weight:700;">
+                    {{ booking.full_name }}
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding:11px 0;border-bottom:1px solid #edf1f3;font-size:13px;color:#687780;">
+                    تاريخ الزيارة
+                  </td>
+                  <td align="left" style="padding:11px 0;border-bottom:1px solid #edf1f3;font-weight:700;">
+                    {{ booking.visit_date }}
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding:11px 0;border-bottom:1px solid #edf1f3;font-size:13px;color:#687780;">
+                    نوع التذكرة
+                  </td>
+                  <td align="left" style="padding:11px 0;border-bottom:1px solid #edf1f3;font-weight:700;">
+                    {{ booking.ticket_label }}
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding:11px 0;border-bottom:1px solid #edf1f3;font-size:13px;color:#687780;">
+                    العدد
+                  </td>
+                  <td align="left" style="padding:11px 0;border-bottom:1px solid #edf1f3;font-weight:700;">
+                    {{ booking.quantity }}
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding:14px 0 5px;font-size:14px;font-weight:700;">
+                    الإجمالي
+                  </td>
+                  <td align="left" style="padding:14px 0 5px;font-size:18px;font-weight:800;">
+                    {{ booking.total_price }} USD
+                  </td>
+                </tr>
+
+              </table>
+
+            </td>
+          </tr>
+
+          <!-- Code -->
+          <tr>
+            <td style="padding:8px 28px 24px;text-align:center;">
+              <div style="border-top:2px dashed #d8e3e8;padding-top:22px;">
+                <div style="font-size:12px;color:#71808a;margin-bottom:8px;">
+                  BOOKING CODE · رمز الحجز
+                </div>
+
+                <div style="font-size:22px;font-weight:800;letter-spacing:2px;">
+                  {{ booking.booking_code }}
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Notice -->
+          <tr>
+            <td style="padding:18px 28px;background:#f7fafb;font-size:13px;line-height:1.8;color:#53636d;text-align:center;">
+              شكرًا لاختيارك AquaVista.
+              <br>
+              الدفع يتم عند مدخل الحديقة.
+              <br>
+              Please keep this email for your visit.
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:18px;text-align:center;font-size:11px;color:#89979e;">
+              © 2026 AquaVista Water Park
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

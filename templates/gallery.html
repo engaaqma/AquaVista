@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body_class %}has-hero{% endblock %}
+{% block content %}
+
+<section class="section-hero">
+  <div class="section-hero-media"><img loading="eager" src="{{ url_for('static', filename='images/gallery/gallery-hero-waterpark.jpg') }}" alt="Water park" referrerpolicy="no-referrer"></div>
+  <div class="section-hero-overlay"></div>
+  <div class="section-hero-content"><h1 data-i18n="gallery_title">المعرض</h1><p data-i18n="gallery_sub">لحظات من الماء والمغامرة والحياة البحرية</p></div>
+</section>
+
+<section class="container">
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" data-filter="all" data-i18n="filter_all">الكل</button>
+    <button class="filter-btn" data-filter="water" data-i18n="gallery_water">الحديقة المائية</button>
+    <button class="filter-btn" data-filter="attractions" data-i18n="gallery_attractions">الألعاب</button>
+    <button class="filter-btn" data-filter="marine" data-i18n="gallery_marine">الحياة البحرية</button>
+    <button class="filter-btn" data-filter="family" data-i18n="gallery_family">عائلي</button>
+  </div>
+
+  <div class="grid grid-4">
+    <div class="gallery-item reveal" data-category="water"><img loading="lazy" src="{{ url_for('static', filename='images/gallery/gallery-water-slides.jpg') }}" alt="Water park slides" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="attractions"><img loading="lazy" src="{{ url_for('static', filename='images/marine/penguin.jpg') }}" alt="Penguins near water" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="marine"><img loading="lazy" src="{{ url_for('static', filename='images/gallery/gallery-jellyfish.jpg') }}" alt="Jellyfish aquarium" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="family"><img loading="lazy" src="{{ url_for('static', filename='images/gallery/gallery-family-waterplay.jpg') }}" alt="Children enjoying a water park" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="water"><img loading="lazy" src="{{ url_for('static', filename='images/gallery/gallery-blue-pool.jpg') }}" alt="Blue pool water" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="attractions"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/aqua-tower.jpg') }}" alt="Aqua Tower" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="marine"><img loading="lazy" src="{{ url_for('static', filename='images/gallery/gallery-sea-turtle.jpg') }}" alt="Sea turtle underwater" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="family"><img loading="lazy" src="{{ url_for('static', filename='images/gallery/gallery-tropical-pool.jpg') }}" alt="Tropical pool and waterfall" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="water"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/family-wave.jpg') }}" alt="Family wave pool" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="attractions"><img loading="lazy" src="{{ url_for('static', filename='images/attractions/tidal-zone.jpg') }}" alt="Tidal Zone" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="marine"><img loading="lazy" src="{{ url_for('static', filename='images/gallery/gallery-sea-turtle-aquarium.jpg') }}" alt="Sea turtle aquarium" referrerpolicy="no-referrer"></div>
+    <div class="gallery-item reveal" data-category="family"><img loading="lazy" src="{{ url_for('static', filename='images/about/family.jpg') }}" alt="Family at AquaVista" referrerpolicy="no-referrer"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close" type="button">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+{% endblock %}

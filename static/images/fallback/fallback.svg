@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-label="AquaVista">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0EA5C4"/>
+      <stop offset="1" stop-color="#062B3A"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="480" fill="url(#fbg)"/>
+  <g opacity="0.55" transform="translate(0,300)">
+    <path d="M0 40 C 90 0, 180 80, 270 40 S 450 0, 540 40 S 690 0, 720 40 V480 H0 Z" fill="#ffffff" opacity="0.12"/>
+    <path d="M0 70 C 90 30, 180 110, 270 70 S 450 30, 540 70 S 690 30, 720 70 V480 H0 Z" fill="#ffffff" opacity="0.18"/>
+  </g>
+  <g transform="translate(310,170)" fill="#ffffff" opacity="0.9">
+    <path d="M50 6c0 0 30 55 30 55h-16.3L50 43.7 35.8 61H19.6C19.6 61 50 6 50 6Z"/>
+    <path d="M27.5 57.5c10-8.7 35-8.7 45 0" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  </g>
+  <text x="360" y="290" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="22" fill="#ffffff" opacity="0.85">AquaVista</text>
+</svg>
